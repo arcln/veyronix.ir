@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071426">
+  <title>Veyronix | در حال به‌روزرسانی</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap');
+    :root{color-scheme:dark;--bg:#061222;--panel:#0b1c32;--cyan:#39d7ff;--blue:#287bff;--muted:#91a7c2}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;display:grid;place-items:center;overflow:hidden;padding:24px;
+      font-family:Vazirmatn,Tahoma,sans-serif;color:#f4f9ff;
+      background:radial-gradient(ellipse at 50% 0%,#12345a 0%,#091a30 38%,var(--bg) 75%)}
+    body:before,body:after{content:"";position:fixed;width:360px;height:360px;border:1px solid #2c8bc522;border-radius:50%;pointer-events:none}
+    body:before{top:-190px;right:-130px;box-shadow:0 0 90px #168cff12}
+    body:after{bottom:-220px;left:-120px;width:460px;height:460px}
+    .stars{position:fixed;inset:0;pointer-events:none;opacity:.45;background-image:radial-gradient(#8ddfff 1px,transparent 1px);background-size:46px 46px;mask-image:linear-gradient(to bottom,black,transparent 85%)}
+    .wrap{position:relative;width:min(100%,560px);text-align:center;padding:clamp(28px,6vw,54px) clamp(22px,6vw,52px);
+      border:1px solid #4bb9ff2b;border-radius:28px;background:linear-gradient(145deg,#102742d9,#08172bdc);
+      box-shadow:0 28px 90px #0008,inset 0 1px #ffffff12;backdrop-filter:blur(16px)}
+    .brand{display:inline-flex;align-items:center;gap:11px;margin-bottom:38px;direction:ltr}
+    .mark{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,#36dfff,#2874ff);box-shadow:0 7px 25px #168cff55}
+    .mark svg{width:25px;height:25px}
+    .brand-name{font:800 21px/1.1 Arial,sans-serif;letter-spacing:1.6px}
+    .brand-name span{color:var(--cyan)}
+    .orb{width:112px;height:112px;margin:0 auto 28px;position:relative;border-radius:50%;display:grid;place-items:center;
+      background:radial-gradient(circle at 35% 30%,#1d5c87,#0c2947 65%,#07172b);border:1px solid #4bdcff55;
+      box-shadow:0 0 0 12px #2dbdff09,0 0 55px #1a9cff28}
+    .orb:before,.orb:after{content:"";position:absolute;inset:-10px;border:1px solid #42caff35;border-radius:50%;animation:pulse 3s ease-out infinite}
+    .orb:after{animation-delay:1.5s}
+    .orb svg{width:49px;height:49px;stroke:var(--cyan);filter:drop-shadow(0 0 9px #31cfff88)}
+    .eyebrow{font-size:12px;letter-spacing:2px;color:var(--cyan);font-weight:700;margin-bottom:12px}
+    h1{font-size:clamp(25px,6vw,34px);line-height:1.5;margin:0 0 13px;font-weight:800}
+    .desc{font-size:14px;line-height:2.1;color:#a9bdd4;margin:0 auto;max-width:390px}
+    .line{height:5px;border-radius:20px;background:#ffffff12;margin:32px 0 13px;overflow:hidden}
+    .line i{display:block;width:35%;height:100%;border-radius:20px;background:linear-gradient(90deg,#287bff,#43e3ff);box-shadow:0 0 15px #32caff;animation:loading 2s ease-in-out infinite}
+    .status{display:flex;align-items:center;justify-content:center;gap:8px;color:#c1d5e9;font-size:12px}
+    .dot{width:7px;height:7px;border-radius:50%;background:#48e2a2;box-shadow:0 0 10px #48e2a2;animation:blink 1.4s infinite}
+    .foot{margin-top:34px;padding-top:20px;border-top:1px solid #ffffff12;color:#7189a5;font-size:11px;letter-spacing:.3px}
+    .foot b{color:#a8c6e5;font-family:Arial,sans-serif;letter-spacing:1px}
+    @keyframes loading{0%{transform:translateX(190%)}100%{transform:translateX(-290%)}}
+    @keyframes pulse{0%{transform:scale(.88);opacity:.7}100%{transform:scale(1.35);opacity:0}}
+    @keyframes blink{50%{opacity:.35}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important}}
+  </style>
+</head>
+<body>
+  <div class="stars"></div>
+  <main class="wrap">
+    <div class="brand">
+      <div class="mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#06172b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 18 12 5l7 13"/><path d="M8.2 13h7.6"/></svg>
+      </div>
+      <div class="brand-name">VEYRO<span>NIX</span></div>
+    </div>
+    <div class="orb" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3v3M12 18v3M4.6 4.6l2.1 2.1m10.6 10.6 2.1 2.1M3 12h3m12 0h3M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/>
+        <circle cx="12" cy="12" r="5.2"/><path d="m10 12 1.4 1.4L14.5 10"/>
+      </svg>
+    </div>
+    <div class="eyebrow">SYSTEM UPDATE</div>
+    <h1>در حال ارتقای تجربه شما هستیم</h1>
+    <p class="desc">ویرونیکس در حال انجام به‌روزرسانی و بهبود خدمات است.<br>به‌زودی با تجربه‌ای بهتر برمی‌گردیم.</p>
+    <div class="line" aria-hidden="true"><i></i></div>
+    <div class="status"><span class="dot"></span> عملیات به‌روزرسانی در حال انجام است</div>
+    <div class="foot">© <b>VEYRONIX</b> &nbsp;|&nbsp; تجربه‌ای فراتر از انتظار</div>
+  </main>
+</body>
+</html>
