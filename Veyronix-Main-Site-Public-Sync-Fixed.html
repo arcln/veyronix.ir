@@ -1,0 +1,1919 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Veyronix | ویرونیکس</title>
+
+  <!-- فونت فارسی وزیرمتن از گوگل -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- بارگذاری Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    // تنظیمات اختصاصی Tailwind برای رنگ‌ها، انیمیشن‌ها و فونت وزیرمتن
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Vazirmatn', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#071426',
+            midnight: '#10243D',
+            cardbg: '#10243D',
+            neonblue: '#38BDF8',
+            indigoaccent: '#BAE6FD',
+            mintaccent: '#34d399',
+          },
+          animation: {
+            'float-slow': 'floatSlow 6s ease-in-out infinite',
+            'pulse-glow': 'pulseGlow 3.5s ease-in-out infinite',
+          },
+          keyframes: {
+            floatSlow: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-8px)' },
+            },
+            pulseGlow: {
+              '0%, 100%': { opacity: '0.45' },
+              '50%': { opacity: '0.85' },
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* استایل‌های تکمیلی برای ظرافت بصری و حس مدرن */
+    body {
+      font-family: 'Vazirmatn', system-ui, sans-serif;
+      background-color: #071426;
+      color: #EFF8FF;
+      overflow-x: hidden;
+    }
+
+    /* پس‌زمینه نقطه‌ای و هاله‌های نوری ملایم */
+    .cyber-grid {
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.13), transparent 42%),
+        radial-gradient(circle at 85% 20%, rgba(186, 230, 253, 0.14), transparent 45%),
+        radial-gradient(circle at 50% 85%, rgba(56, 189, 248, 0.08), transparent 45%),
+        linear-gradient(to right, rgba(56, 189, 248, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.045) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+    }
+
+    /* افکت شیشه‌ای کارت‌ها */
+    .glass-panel {
+      background: rgba(10, 28, 49, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(56, 189, 248, 0.18);
+    }
+
+    .glass-card-hover {
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.28s ease,
+                  box-shadow 0.28s ease;
+    }
+
+    .glass-card-hover:hover {
+      transform: translateY(-5px);
+      border-color: rgba(56, 189, 248, 0.45);
+      box-shadow: 0 18px 40px -15px rgba(56, 189, 248, 0.22);
+    }
+
+    /* انیمیشن ورود نرم عناصر هنگام اسکرول */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* اسکرول‌بار ظریف در دسکتاپ */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #071426;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #164E63;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #38BDF8;
+    }
+  
+/* Veyronix floating online support */
+.nx-support-wrap{position:fixed;right:22px;bottom:22px;z-index:9999;font-family:'Vazirmatn',system-ui,sans-serif}
+.nx-support-launch{width:68px;height:68px;border:0;border-radius:50%;cursor:pointer;display:grid;place-items:center;
+ background:linear-gradient(145deg,#38BDF8,#2563EB);box-shadow:0 10px 35px rgba(56,189,248,.38),inset 0 1px 0 rgba(255,255,255,.35);
+ transition:transform .25s,box-shadow .25s;position:relative}
+.nx-support-launch:hover{transform:translateY(-4px) scale(1.04);box-shadow:0 14px 42px rgba(56,189,248,.48)}
+.nx-support-launch:after{content:"";position:absolute;inset:-5px;border:1px solid rgba(56,189,248,.35);border-radius:50%;animation:nxSupportPulse 2.4s infinite}
+.nx-support-launch svg{width:38px;height:38px}
+.nx-support-dot{position:absolute;top:3px;left:4px;width:13px;height:13px;background:#34d399;border:2px solid #07101f;border-radius:50%}
+.nx-support-panel{position:absolute;right:0;bottom:84px;width:min(340px,calc(100vw - 32px));overflow:hidden;border:1px solid rgba(56,189,248,.25);
+ border-radius:22px;background:#10243D;box-shadow:0 22px 70px rgba(0,0,0,.48);opacity:0;visibility:hidden;transform:translateY(12px) scale(.97);
+ transform-origin:bottom right;transition:all .22s ease}
+.nx-support-panel.open{opacity:1;visibility:visible;transform:translateY(0) scale(1)}
+.nx-support-head{padding:18px;background:linear-gradient(120deg,rgba(56,189,248,.2),rgba(2,132,199,.22));display:flex;align-items:center;gap:12px}
+.nx-support-avatar{width:48px;height:48px;flex:none;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#38BDF8,#2563EB);border:2px solid rgba(255,255,255,.22)}
+.nx-support-avatar svg{width:35px;height:35px}
+.nx-support-body{padding:18px}
+.nx-support-msg{background:#1b1030;border:1px solid rgba(56,189,248,.16);border-radius:16px 16px 4px 16px;padding:12px 14px;color:#e2e8f0;font-size:13px;line-height:1.9}
+.nx-support-action{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:11px 14px;border-radius:12px;font-size:13px;font-weight:700;text-decoration:none;transition:.2s}
+.nx-support-action.primary{background:linear-gradient(90deg,#0284C7,#1D4ED8);color:white}
+.nx-support-action.secondary{margin-top:9px;background:#1b1030;border:1px solid rgba(56,189,248,.18);color:#cbd5e1}
+.nx-support-close{margin-right:auto;background:rgba(255,255,255,.08);border:0;color:#e2e8f0;border-radius:9px;width:30px;height:30px;cursor:pointer;font-size:19px}
+@keyframes nxSupportPulse{0%{transform:scale(.96);opacity:.7}70%{transform:scale(1.12);opacity:0}100%{transform:scale(1.12);opacity:0}}
+@media(max-width:640px){.nx-support-wrap{right:15px;bottom:16px}.nx-support-launch{width:62px;height:62px}}
+
+
+
+    /* Veyronix visual refresh v2 — appearance only; layout, content and integrations stay intact */
+    :root{color-scheme:dark;--vx-bg:#070b18;--vx-panel:rgba(15,25,48,.82);--vx-line:rgba(112,190,255,.22);--vx-blue:#55b9ff;--vx-cyan:#9be7ff;--vx-text:#eef7ff}
+    html{scroll-behavior:smooth;scroll-padding-top:90px}
+    body{background-color:var(--vx-bg)!important;color:var(--vx-text)!important;
+      background-image:radial-gradient(ellipse at 12% 8%,rgba(28,111,190,.34),transparent 36%),radial-gradient(ellipse at 88% 26%,rgba(28,190,220,.13),transparent 34%),linear-gradient(145deg,#070b18 0%,#0a1428 52%,#070b18 100%)!important}
+    .cyber-grid{background-image:linear-gradient(rgba(103,180,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(103,180,255,.035) 1px,transparent 1px),radial-gradient(circle at 50% 0%,rgba(52,151,232,.12),transparent 55%)!important;background-size:42px 42px,42px 42px,100% 100%!important}
+    header.sticky{background:rgba(7,13,28,.88)!important;border-color:rgba(100,185,255,.22)!important;box-shadow:0 12px 35px rgba(0,0,0,.24)}
+    header a,nav a{transition:color .2s ease,text-shadow .2s ease}
+    nav a:hover,header a:hover{color:#8edbff!important;text-shadow:0 0 18px rgba(85,185,255,.45)}
+    .glass-panel,.glass-card-hover,[class*="rounded-2xl"][class*="border"],[class*="rounded-3xl"][class*="border"]{background:linear-gradient(145deg,rgba(18,34,61,.9),rgba(10,19,38,.88))!important;border-color:var(--vx-line)!important;box-shadow:0 16px 42px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.035)}
+    .glass-card-hover:hover,[class*="rounded-2xl"][class*="border"]:hover,[class*="rounded-3xl"][class*="border"]:hover{border-color:rgba(85,185,255,.55)!important;box-shadow:0 20px 50px rgba(25,133,220,.16)!important;transform:translateY(-4px)}
+    h1,h2,h3{letter-spacing:-.025em}
+    h1{ text-shadow:0 0 34px rgba(85,185,255,.17)}
+    section{scroll-margin-top:88px}
+    button,[role="button"],a[class*="bg-sky"],a[class*="bg-blue"],button[class*="bg-sky"],button[class*="bg-blue"]{transition:transform .22s ease,filter .22s ease,box-shadow .22s ease}
+    button:hover,[role="button"]:hover{filter:brightness(1.12)}
+    .bg-sky-600,.bg-blue-600,.bg-sky-500,.bg-blue-500{background-image:linear-gradient(115deg,#168bdc,#2766d8)!important;background-color:#168bdc!important;box-shadow:0 8px 26px rgba(30,139,220,.25)}
+    .text-sky-300,.text-blue-300,.text-sky-400,.text-blue-400{color:#8edbff!important}
+    .border-sky-500,.border-blue-500{border-color:rgba(85,185,255,.48)!important}
+    input,textarea,select{background:rgba(5,14,30,.8)!important;border-color:rgba(112,190,255,.25)!important;color:#eef7ff!important}
+    input:focus,textarea:focus,select:focus{outline:none!important;border-color:#55b9ff!important;box-shadow:0 0 0 3px rgba(85,185,255,.13)!important}
+    ::selection{background:rgba(55,161,235,.35);color:white}
+    ::-webkit-scrollbar-thumb{background:linear-gradient(#55b9ff,#236bc4)!important}
+    .nx-support-launch{background:linear-gradient(145deg,#55b9ff,#236bc4)!important;box-shadow:0 10px 35px rgba(55,161,235,.38),inset 0 1px 0 rgba(255,255,255,.35)!important}
+    .nx-support-launch:after{border-color:rgba(85,185,255,.42)!important}
+    .nx-support-panel{background:#0d1a31!important;border-color:rgba(85,185,255,.28)!important}
+    .nx-support-head{background:linear-gradient(120deg,rgba(32,132,205,.28),rgba(23,86,157,.2))!important}
+    .nx-support-avatar{background:linear-gradient(145deg,#55b9ff,#236bc4)!important}
+    .nx-support-msg,.nx-support-action.secondary{background:#122440!important;border-color:rgba(85,185,255,.2)!important}
+    .nx-support-action.primary{background:linear-gradient(90deg,#168bdc,#2766d8)!important}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+  </style>
+
+<style id="veyronix-blue-ice-final">
+:root{color-scheme:dark}
+body{background:#071426!important;color:#eff8ff!important}
+.cyber-grid{background-image:radial-gradient(circle at 12% 10%,rgba(56,189,248,.22),transparent 38%),radial-gradient(circle at 88% 18%,rgba(37,99,235,.2),transparent 40%),linear-gradient(rgba(125,211,252,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(125,211,252,.035) 1px,transparent 1px)!important;background-size:auto,auto,38px 38px,38px 38px!important}
+.glass-panel,.glass-card-hover,.faq-item{background:linear-gradient(145deg,rgba(15,38,66,.96),rgba(7,22,42,.96))!important;border-color:rgba(125,211,252,.28)!important}
+header.sticky{background:rgba(5,17,34,.94)!important;border-color:rgba(125,211,252,.25)!important}
+button[class*="bg-"],a[class*="bg-"]{--tw-shadow-color:rgba(56,189,248,.28)}
+.nx-support-launch{background:linear-gradient(135deg,#38bdf8,#2563eb)!important}
+.nx-support-panel{background:#0b1d34!important;border-color:rgba(125,211,252,.4)!important}
+.nx-support-head{background:linear-gradient(120deg,rgba(56,189,248,.28),rgba(37,99,235,.24))!important}
+.nx-support-avatar{background:linear-gradient(135deg,#38bdf8,#2563eb)!important}
+</style>
+</head>
+
+<body class="cyber-grid antialiased selection:bg-sky-500/30 selection:text-sky-200">
+
+  <!-- ==================== نوار ناوبری چسبان ==================== -->
+  <header class="sticky top-0 z-40 w-full border-b border-slate-800/80 bg-obsidian/80 backdrop-blur-xl">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
+
+      <!-- لوگو و هویت برند -->
+      <a href="#" class="flex items-center gap-3 group focus:outline-none">
+        <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-sky-400/20 via-blue-500/20 to-emerald-400/10 border border-sky-400/30 text-sky-400 shadow-lg shadow-sky-500/10 group-hover:scale-105 transition-transform">
+          <!-- آیکون کد و شبکه -->
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="16 18 22 12 16 6"></polyline>
+            <polyline points="8 6 2 12 8 18"></polyline>
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <span class="text-sm sm:text-base font-extrabold tracking-tight text-white">
+            Veyronix <span class="bg-gradient-to-l from-sky-400 to-blue-400 bg-clip-text text-transparent font-black tracking-normal">ویرونیکس</span>
+          </span>
+          <span class="text-[11px] text-slate-400 hidden sm:block">veyronix.ir • توسعه وب، کدنویسی و حساب‌های تلگرام و اینستاگرام</span>
+        </div>
+      </a>
+
+      <!-- لینک‌های ناوبری دسکتاپ -->
+      <nav aria-label="منوی اصلی" class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
+        <a href="#services" class="hover:text-sky-400 transition-colors py-1">خدمات</a>
+        <a href="#showcase" class="hover:text-sky-400 transition-colors py-1">نمونه‌کارها</a>
+        <a href="#workflow" class="hover:text-sky-400 transition-colors py-1">روند کار</a>
+        <a href="#faq" class="hover:text-sky-400 transition-colors py-1">سوالات متداول</a>
+      </nav>
+
+      <!-- دکمه اقدام اصلی و منوی موبایل -->
+      <div class="flex items-center gap-2.5">
+        <button
+          type="button"
+          onclick="openOrderModal()"
+          class="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-l from-sky-500 to-blue-500 px-4 py-2.5 text-xs sm:text-sm font-bold text-white shadow-lg shadow-sky-500/25 hover:brightness-110 active:scale-[0.98] transition-all cursor-pointer"
+        >
+          <span>ثبت سفارش</span>
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M5 12h14"></path>
+            <path d="m12 5-7 7 7 7"></path>
+          </svg>
+        </button>
+
+        <!-- دکمه باز/بسته کردن منو در موبایل -->
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          aria-label="باز کردن منو"
+          aria-expanded="false"
+          class="md:hidden inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-700/80 bg-midnight/90 text-slate-200 hover:border-sky-400/50 hover:text-sky-400 transition-colors cursor-pointer"
+        >
+          <svg id="menu-icon-open" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+          <svg id="menu-icon-close" class="hidden h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- منوی کشویی موبایل -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-800/80 bg-midnight/95 backdrop-blur-xl">
+      <div class="flex flex-col space-y-1 px-4 py-4 text-sm font-medium text-slate-200">
+        <a href="#services" class="mobile-nav-link rounded-xl px-3.5 py-2.5 hover:bg-slate-800/60 hover:text-sky-400 transition-colors">خدمات تخصصی</a>
+        <a href="#showcase" class="mobile-nav-link rounded-xl px-3.5 py-2.5 hover:bg-slate-800/60 hover:text-sky-400 transition-colors">نمونه‌کارها و پکیج‌ها</a>
+        <a href="#workflow" class="mobile-nav-link rounded-xl px-3.5 py-2.5 hover:bg-slate-800/60 hover:text-sky-400 transition-colors">روند کار</a>
+        <a href="#faq" class="mobile-nav-link rounded-xl px-3.5 py-2.5 hover:bg-slate-800/60 hover:text-sky-400 transition-colors">سوالات متداول</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ==================== بخش هیرو (Hero Section) ==================== -->
+    <section class="relative pt-12 pb-16 sm:pt-16 sm:pb-24 lg:pt-20 lg:pb-28">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
+
+          <!-- ستون متن اصلی و دکمه‌های فراخوان -->
+          <div class="lg:col-span-7 text-right">
+            <!-- بج وضعیت فعال -->
+            <div class="mb-5 inline-flex items-center gap-2.5 rounded-full border border-sky-400/25 bg-sky-500/10 px-3.5 py-1.5 text-xs font-semibold text-sky-300">
+              <span class="relative flex h-2 w-2">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
+              </span>
+              <span>آماده پذیرش سفارش‌های فنی و رفع مشکل حساب</span>
+            </div>
+
+            <h1 class="text-3xl font-black leading-[1.25] tracking-tight text-white sm:text-5xl lg:text-[3.25rem]">
+              ساخت سایت اختصاصی، برنامه‌نویسی و
+              <span class="bg-gradient-to-l from-sky-400 via-cyan-300 to-blue-400 bg-clip-text text-transparent">
+                حل اصولی مشکلات تلگرام و اینستاگرام
+              </span>
+            </h1>
+
+            <p class="mt-5 max-w-2xl text-sm leading-8 text-slate-300 sm:text-base sm:leading-9">
+              از طراحی و توسعه وب‌سایت‌های مدرن و واکنش‌گرا تا کدنویسی اسکریپت‌های کاربردی و عیب‌یابی دقیق محدودیت‌ها، ورود و امنیت حساب‌های
+              <strong class="text-white font-semibold">تلگرام</strong> و
+              <strong class="text-white font-semibold">اینستاگرام</strong>؛ سریع، شفاف و با تمرکز کامل بر حفظ حریم خصوصی شما.
+            </p>
+
+            <!-- دکمه‌های دوگانه CTA -->
+            <div class="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
+              <button
+                type="button"
+                onclick="openOrderModal()"
+                class="inline-flex items-center justify-center gap-2.5 rounded-2xl bg-gradient-to-l from-sky-500 to-blue-500 px-6 py-3.5 text-sm sm:text-base font-bold text-white shadow-xl shadow-sky-500/25 hover:brightness-110 active:scale-[0.99] transition-all cursor-pointer"
+              >
+                <span>درخواست مشاوره و سفارش</span>
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M5 12h14"></path>
+                  <path d="m12 5-7 7 7 7"></path>
+                </svg>
+              </button>
+
+              <a
+                href="#services"
+                class="inline-flex items-center justify-center gap-2 rounded-2xl border border-slate-700/90 bg-midnight/80 px-6 py-3.5 text-sm sm:text-base font-semibold text-slate-200 hover:border-sky-400/50 hover:text-sky-300 transition-all"
+              >
+                <span>مشاهده خدمات</span>
+              </a>
+            </div>
+
+            <!-- شاخص‌های اعتماد -->
+            <div class="mt-10 grid grid-cols-3 gap-3 sm:gap-5 border-t border-slate-800/80 pt-7">
+              <div class="rounded-2xl border border-slate-800/70 bg-midnight/50 p-3 sm:p-4">
+                <div class="text-base sm:text-xl font-extrabold text-sky-400">پاسخ‌گویی سریع</div>
+                <p class="mt-1 text-[11px] sm:text-xs text-slate-400 leading-relaxed">بررسی فوری تیکت و مشکل شما</p>
+              </div>
+              <div class="rounded-2xl border border-slate-800/70 bg-midnight/50 p-3 sm:p-4">
+                <div class="text-base sm:text-xl font-extrabold text-emerald-400">امنیت و محرمانگی</div>
+                <p class="mt-1 text-[11px] sm:text-xs text-slate-400 leading-relaxed">صیانت از اطلاعات و دسترسی‌ها</p>
+              </div>
+              <div class="rounded-2xl border border-slate-800/70 bg-midnight/50 p-3 sm:p-4">
+                <div class="text-base sm:text-xl font-extrabold text-blue-400">کدنویسی تمیز</div>
+                <p class="mt-1 text-[11px] sm:text-xs text-slate-400 leading-relaxed">ساختار استاندارد و قابل توسعه</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- ستون کارت نمایش وضعیت و خدمات زنده -->
+          <div class="lg:col-span-5">
+            <div class="relative">
+              <!-- هاله نوری پشت کارت -->
+              <div class="absolute -inset-2 rounded-3xl bg-gradient-to-tr from-sky-500/25 via-blue-500/20 to-emerald-400/15 blur-2xl pointer-events-none"></div>
+
+              <div class="relative glass-panel rounded-3xl p-5 sm:p-6 shadow-2xl">
+                <!-- نوار بالای کارت شبیه ترمینال/داشبورد -->
+                <div class="flex items-center justify-between border-b border-slate-800/80 pb-4">
+                  <div class="flex items-center gap-2">
+                    <span class="h-3 w-3 rounded-full bg-rose-500/80"></span>
+                    <span class="h-3 w-3 rounded-full bg-amber-400/80"></span>
+                    <span class="h-3 w-3 rounded-full bg-emerald-400/80"></span>
+                    <span class="mr-2 text-xs font-medium text-slate-400">مرکز عیب‌یابی و توسعه</span>
+                  </div>
+                  <span class="rounded-lg bg-emerald-500/15 border border-emerald-400/30 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-300">
+                    آنلاین
+                  </span>
+                </div>
+
+                <!-- لیست وضعیت ماژول‌ها -->
+                <div class="mt-5 space-y-3.5">
+                  <div class="flex items-center justify-between rounded-2xl border border-slate-800/80 bg-obsidian/70 p-3.5">
+                    <div class="flex items-center gap-3">
+                      <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-sky-500/15 text-sky-400">
+                        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                          <path d="m22 2-7 20-4-9-9-4Z"></path>
+                          <path d="M22 2 11 13"></path>
+                        </svg>
+                      </div>
+                      <div>
+                        <div class="text-sm font-bold text-white">حساب و کانال تلگرام</div>
+                        <div class="text-xs text-slate-400">رفع ریپورت، ورود، امنیت و تنظیمات</div>
+                      </div>
+                    </div>
+                    <span class="text-xs font-semibold text-sky-300">فعال</span>
+                  </div>
+
+                  <div class="flex items-center justify-between rounded-2xl border border-slate-800/80 bg-obsidian/70 p-3.5">
+                    <div class="flex items-center gap-3">
+                      <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-500/15 text-blue-400">
+                        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                          <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+                          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                          <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
+                        </svg>
+                      </div>
+                      <div>
+                        <div class="text-sm font-bold text-white">پیج و حساب اینستاگرام</div>
+                        <div class="text-xs text-slate-400">محدودیت اکشن، کد ورود و بازیابی امنیت</div>
+                      </div>
+                    </div>
+                    <span class="text-xs font-semibold text-blue-300">فعال</span>
+                  </div>
+
+                  <div class="flex items-center justify-between rounded-2xl border border-slate-800/80 bg-obsidian/70 p-3.5">
+                    <div class="flex items-center gap-3">
+                      <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-400">
+                        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                          <circle cx="12" cy="12" r="10"></circle>
+                          <path d="M2 12h20"></path>
+                          <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                        </svg>
+                      </div>
+                      <div>
+                        <div class="text-sm font-bold text-white">سایت اختصاصی و کدنویسی</div>
+                        <div class="text-xs text-slate-400">طراحی واکنش‌گرا، ابزار وب و اسکریپت</div>
+                      </div>
+                    </div>
+                    <span class="text-xs font-semibold text-emerald-300">فعال</span>
+                  </div>
+                </div>
+
+                <!-- خلاصه پایین کارت -->
+                <div class="mt-5 flex items-center justify-between rounded-2xl bg-gradient-to-l from-sky-500/10 to-blue-500/10 border border-sky-400/20 px-4 py-3 text-xs">
+                  <span class="text-slate-300">برآورد رایگان قبل از شروع کار</span>
+                  <button
+                    type="button"
+                    onclick="openOrderModal('حل مشکل حساب تلگرام')"
+                    class="font-bold text-sky-400 hover:text-sky-300 transition-colors cursor-pointer"
+                  >
+                    شروع بررسی ←
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== بخش خدمات تخصصی ==================== -->
+    <section id="services" class="py-16 sm:py-24 border-t border-slate-800/60">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+
+        <!-- عنوان بخش -->
+        <div class="max-w-2xl mb-12 reveal-item">
+          <span class="inline-block rounded-xl bg-sky-500/10 border border-sky-400/25 px-3 py-1 text-xs font-bold text-sky-300 mb-3">
+            خدمات تخصصی ما
+          </span>
+          <h2 class="text-2xl sm:text-4xl font-black text-white leading-tight">
+            راهکار دقیق برای حساب‌های شبکه‌های اجتماعی و توسعه وب
+          </h2>
+          <p class="mt-3 text-sm sm:text-base text-slate-400 leading-8">
+            هر سفارش پس از بررسی جزئیات واقعی مشکل یا نیاز شما قیمت‌گذاری می‌شود؛ در ادامه محدوده شروع هر خدمت را مشاهده می‌کنید.
+          </p>
+        </div>
+
+        <!-- گرید ۴ خدمت اصلی -->
+        <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+
+          <!-- خدمت ۱: حل مشکل حساب تلگرام -->
+          <article class="reveal-item glass-panel glass-card-hover rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
+            <div>
+              <div class="flex flex-wrap items-start justify-between gap-3 mb-5">
+                <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-sky-500/15 border border-sky-400/25 text-sky-400">
+                  <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="m22 2-7 20-4-9-9-4Z"></path>
+                    <path d="M22 2 11 13"></path>
+                  </svg>
+                </div>
+                <span class="rounded-full bg-sky-500/10 border border-sky-400/25 px-3.5 py-1.5 text-xs font-bold text-sky-300">
+                  شروع از ۳۵۰,۰۰۰ تومان
+                </span>
+              </div>
+
+              <h3 class="text-xl font-extrabold text-white">حل مشکل حساب تلگرام</h3>
+              <p class="mt-2.5 text-sm text-slate-300 leading-7">
+                عیب‌یابی و رفع اختلالات رایج حساب‌های شخصی، کانال‌ها و سوپرگروه‌ها با روش‌های اصولی و ایمن.
+              </p>
+
+              <ul class="mt-5 space-y-2.5 text-xs sm:text-sm text-slate-300">
+                <li class="flex items-center gap-2.5">
+                  <span class="h-1.5 w-1.5 rounded-full bg-sky-400 shrink-0"></span>
+                  <span>محدودیت پیام/ریپورت (Spam Info) و راهنمای رفع مسدودی</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <span class="h-1.5 w-1.5 rounded-full bg-sky-400 shrink-0"></span>
+                  <span>مشکلات ورود، کد تایید و احراز هویت دومرحله‌ای (2FA)</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <span class="h-1.5 w-1.5 rounded-full bg-sky-400 shrink-0"></span>
+                  <span>افزایش امنیت حساب، پاکسازی نشست‌های مشکوک و بازیابی دسترسی</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <span class="h-1.5 w-1.5 rounded-full bg-sky-400 shrink-0"></span>
+                  <span>تنظیمات پیشرفته کانال، گروه و اتصال ربات‌های مدیریتی</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="mt-7 pt-5 border-t border-slate-800/80 flex items-center justify-between gap-3">
+              <span class="text-xs text-slate-400">تحویل سریع پس از عیب‌یابی</span>
+              <button
+                type="button"
+                onclick="openOrderModal('حل مشکل حساب تلگرام')"
+                class="inline-flex items-center gap-2 rounded-xl bg-sky-500/15 hover:bg-sky-500 text-sky-300 hover:text-white border border-sky-400/30 px-4 py-2.5 text-xs sm:text-sm font-bold transition-all cursor-pointer"
+              >
+                <span>ثبت سفارش این خدمت</span>
+                <span>←</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- خدمت ۲: حل مشکل حساب اینستاگرام -->
+          <article class="reveal-item glass-panel glass-card-hover rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
+            <div>
+              <div class="flex flex-wrap items-start justify-between gap-3 mb-5">
+                <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-500/15 border border-blue-400/25 text-blue-400">
+                  <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                    <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
+                  </svg>
+                </div>
+                <span class="rounded-full bg-blue-500/10 border border-blue-400/25 px-3.5 py-1.5 text-xs font-bold text-blue-300">
+                  شروع از ۴۰۰,۰۰۰ تومان
+                </span>
+              </div>
+
+              <h3 class="text-xl font-extrabold text-white">حل مشکل حساب اینستاگرام</h3>
+              <p class="mt-2.5 text-sm text-slate-300 leading-7">
+                بررسی تخصصی چالش‌های ورود، محدودیت‌های فعالیت و ایمن‌سازی پیج‌های کاری و شخصی اینستاگرام.
+              </p>
+
+              <ul class="mt-5 space-y-2.5 text-xs sm:text-sm text-slate-300">
+                <li class="flex items-center gap-2.5">
+                  <span class="h-1.5 w-1.5 rounded-full bg-blue-400 shrink-0"></span>
+                  <span>بررسی و رفع محدودیت اکشن (Action Block) و هشدارهای حساب</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <span class="h-1.5 w-1.5 rounded-full bg-blue-400 shrink-0"></span>
+                  <span>رفع مشکلات ورود، دریافت کد تایید ایمیل/پیامک و چالش‌ها</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <span class="h-1.5 w-1.5 rounded-full bg-blue-400 shrink-0"></span>
+                  <span>تقویت امنیت پیج، بررسی نفوذ و پاکسازی دسترسی‌های ناخواسته</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <span class="h-1.5 w-1.5 rounded-full bg-blue-400 shrink-0"></span>
+                  <span>بهینه‌سازی پروفایل، وضعیت سلامت حساب و رفع ایرادات کاربردی</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="mt-7 pt-5 border-t border-slate-800/80 flex items-center justify-between gap-3">
+              <span class="text-xs text-slate-400">حفظ کامل محرمانگی اطلاعات</span>
+              <button
+                type="button"
+                onclick="openOrderModal('حل مشکل حساب اینستاگرام')"
+                class="inline-flex items-center gap-2 rounded-xl bg-blue-500/15 hover:bg-blue-500 text-blue-300 hover:text-white border border-blue-400/30 px-4 py-2.5 text-xs sm:text-sm font-bold transition-all cursor-pointer"
+              >
+                <span>ثبت سفارش این خدمت</span>
+                <span>←</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- خدمت ۳: طراحی و توسعه سایت اختصاصی -->
+          <article class="reveal-item glass-panel glass-card-hover rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
+            <div>
+              <div class="flex flex-wrap items-start justify-between gap-3 mb-5">
+                <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-500/15 border border-emerald-400/25 text-emerald-400">
+                  <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect width="18" height="18" x="3" y="3" rx="2"></rect>
+                    <path d="M3 9h18"></path>
+                    <path d="M9 21V9"></path>
+                  </svg>
+                </div>
+                <span class="rounded-full bg-emerald-500/10 border border-emerald-400/25 px-3.5 py-1.5 text-xs font-bold text-emerald-300">
+                  شروع از ۳,۵۰۰,۰۰۰ تومان
+                </span>
+              </div>
+
+              <h3 class="text-xl font-extrabold text-white">طراحی و توسعه سایت اختصاصی</h3>
+              <p class="mt-2.5 text-sm text-slate-300 leading-7">
+                ساخت وب‌سایت‌های مدرن، سریع و کاملاً واکنش‌گرا متناسب با هویت برند یا نیاز کسب‌وکار شما.
+              </p>
+
+              <ul class="mt-5 space-y-2.5 text-xs sm:text-sm text-slate-300">
+                <li class="flex items-center gap-2.5">
+                  <span class="h-1.5 w-1.5 rounded-full bg-emerald-400 shrink-0"></span>
+                  <span>طراحی لندینگ‌پیج حرفه‌ای و صفحه معرفی خدمات و برند</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <span class="h-1.5 w-1.5 rounded-full bg-emerald-400 shrink-0"></span>
+                  <span>سایت فروشگاهی یا خدماتی با رابط کاربری روان و مدرن</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <span class="h-1.5 w-1.5 rounded-full bg-emerald-400 shrink-0"></span>
+                  <span>طراحی پنل، داشبورد و ابزارهای کاربردی تحت وب</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <span class="h-1.5 w-1.5 rounded-full bg-emerald-400 shrink-0"></span>
+                  <span>سازگار با موبایل، تبلت و دسکتاپ با سرعت بارگذاری بالا</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="mt-7 pt-5 border-t border-slate-800/80 flex items-center justify-between gap-3">
+              <span class="text-xs text-slate-400">طراحی سفارشی و پشتیبانی تحویل</span>
+              <button
+                type="button"
+                onclick="openOrderModal('طراحی و توسعه سایت اختصاصی')"
+                class="inline-flex items-center gap-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500 text-emerald-300 hover:text-white border border-emerald-400/30 px-4 py-2.5 text-xs sm:text-sm font-bold transition-all cursor-pointer"
+              >
+                <span>ثبت سفارش این خدمت</span>
+                <span>←</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- خدمت ۴: برنامه‌نویسی و کدنویسی سفارشی -->
+          <article class="reveal-item glass-panel glass-card-hover rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
+            <div>
+              <div class="flex flex-wrap items-start justify-between gap-3 mb-5">
+                <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-cyan-500/15 border border-cyan-400/25 text-cyan-400">
+                  <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="16 18 22 12 16 6"></polyline>
+                    <polyline points="8 6 2 12 8 18"></polyline>
+                  </svg>
+                </div>
+                <span class="rounded-full bg-cyan-500/10 border border-cyan-400/25 px-3.5 py-1.5 text-xs font-bold text-cyan-300">
+                  شروع از ۱,۲۰۰,۰۰۰ تومان
+                </span>
+              </div>
+
+              <h3 class="text-xl font-extrabold text-white">برنامه‌نویسی و کدنویسی سفارشی</h3>
+              <p class="mt-2.5 text-sm text-slate-300 leading-7">
+                پیاده‌سازی ابزارها و اسکریپت‌های اختصاصی، رفع ایرادات کد و افزودن قابلیت‌های جدید به پروژه‌های شما.
+              </p>
+
+              <ul class="mt-5 space-y-2.5 text-xs sm:text-sm text-slate-300">
+                <li class="flex items-center gap-2.5">
+                  <span class="h-1.5 w-1.5 rounded-full bg-cyan-400 shrink-0"></span>
+                  <span>اسکریپت‌نویسی و خودکارسازی کارهای تکراری و زمان‌بر</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <span class="h-1.5 w-1.5 rounded-full bg-cyan-400 shrink-0"></span>
+                  <span>عیب‌یابی (Debugging)، بهینه‌سازی و رفع باگ پروژه‌ها</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <span class="h-1.5 w-1.5 rounded-full bg-cyan-400 shrink-0"></span>
+                  <span>توسعه فیچرهای اختصاصی، فرم‌های هوشمند و ماژول‌های تعاملی</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <span class="h-1.5 w-1.5 rounded-full bg-cyan-400 shrink-0"></span>
+                  <span>تحویل کد منظم، خوانا و همراه با توضیح نحوه استفاده</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="mt-7 pt-5 border-t border-slate-800/80 flex items-center justify-between gap-3">
+              <span class="text-xs text-slate-400">بررسی دقیق نیازمندی فنی</span>
+              <button
+                type="button"
+                onclick="openOrderModal('برنامه‌نویسی و کدنویسی سفارشی')"
+                class="inline-flex items-center gap-2 rounded-xl bg-cyan-500/15 hover:bg-cyan-500 text-cyan-300 hover:text-white border border-cyan-400/30 px-4 py-2.5 text-xs sm:text-sm font-bold transition-all cursor-pointer"
+              >
+                <span>ثبت سفارش این خدمت</span>
+                <span>←</span>
+              </button>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== بخش ثبت سفارش و برآورد سریع ==================== -->
+    <section id="quick-order" class="py-16 sm:py-24 border-t border-slate-800/60">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+
+        <div class="max-w-2xl mb-10 reveal-item">
+          <span class="inline-block rounded-xl bg-blue-500/10 border border-blue-400/25 px-3 py-1 text-xs font-bold text-blue-300 mb-3">
+            ثبت سفارش و برآورد سریع
+          </span>
+          <h2 class="text-2xl sm:text-4xl font-black text-white leading-tight">
+            مشکل یا ایده‌تان را بنویسید تا پیش‌فاکتور اولیه آماده شود
+          </h2>
+          <p class="mt-3 text-sm sm:text-base text-slate-400 leading-8">
+            نوع خدمت و سطح فوریت را انتخاب کنید تا خلاصه سفارش و بازه برآوردی به‌صورت لحظه‌ای در کنار فرم نمایش داده شود.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 items-start">
+
+          <!-- فرم تعاملی ثبت سفارش -->
+          <form id="inline-order-form" class="lg:col-span-7 glass-panel rounded-3xl p-6 sm:p-8 space-y-5 reveal-item">
+
+            <!-- انتخاب نوع خدمت -->
+            <div>
+              <label for="inline-service" class="block text-xs sm:text-sm font-bold text-slate-200 mb-2">
+                نوع خدمت مورد نیاز
+              </label>
+              <select
+                id="inline-service"
+                class="w-full rounded-2xl border border-slate-700/90 bg-obsidian/90 px-4 py-3 text-sm text-white focus:border-sky-400 focus:outline-none transition-colors"
+              >
+                <option value="حل مشکل حساب تلگرام">حل مشکل حساب تلگرام (شروع از ۳۵۰,۰۰۰ تومان)</option>
+                <option value="حل مشکل حساب اینستاگرام">حل مشکل حساب اینستاگرام (شروع از ۴۰۰,۰۰۰ تومان)</option>
+                <option value="طراحی و توسعه سایت اختصاصی">طراحی و توسعه سایت اختصاصی (شروع از ۳,۵۰۰,۰۰۰ تومان)</option>
+                <option value="برنامه‌نویسی و کدنویسی سفارشی">برنامه‌نویسی و کدنویسی سفارشی (شروع از ۱,۲۰۰,۰۰۰ تومان)</option>
+              </select>
+            </div>
+
+            <!-- سطح فوریت -->
+            <div>
+              <span class="block text-xs sm:text-sm font-bold text-slate-200 mb-2">
+                سطح فوریت انجام کار
+              </span>
+              <div class="grid grid-cols-2 gap-3">
+                <button
+                  type="button"
+                  data-urgency="عادی"
+                  class="inline-urgency-btn rounded-2xl border border-sky-400 bg-sky-500/15 px-4 py-3 text-xs sm:text-sm font-bold text-white transition-all cursor-pointer text-center"
+                >
+                  عادی (اولویت استاندارد)
+                </button>
+                <button
+                  type="button"
+                  data-urgency="فوری"
+                  class="inline-urgency-btn rounded-2xl border border-slate-700/80 bg-obsidian/70 px-4 py-3 text-xs sm:text-sm font-bold text-slate-300 hover:border-amber-400/50 transition-all cursor-pointer text-center"
+                >
+                  فوری (رسیدگی در اولویت بالا)
+                </button>
+              </div>
+            </div>
+
+            <!-- نام و راه ارتباطی -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="inline-name" class="block text-xs sm:text-sm font-bold text-slate-200 mb-2">
+                  نام و نام خانوادگی
+                </label>
+                <input
+                  id="inline-name"
+                  type="text"
+                  required
+                  placeholder="مثلاً: آریا محمدی"
+                  class="w-full rounded-2xl border border-slate-700/90 bg-obsidian/90 px-4 py-3 text-sm text-white placeholder-slate-500 focus:border-sky-400 focus:outline-none transition-colors"
+                />
+              </div>
+
+              <div>
+                <label for="inline-contact" class="block text-xs sm:text-sm font-bold text-slate-200 mb-2">
+                  آیدی تلگرام یا شماره تماس
+                </label>
+                <input
+                  id="inline-contact"
+                  type="text"
+                  required
+                  placeholder="مثلاً: @username یا ۰۹۱۲..."
+                  class="w-full rounded-2xl border border-slate-700/90 bg-obsidian/90 px-4 py-3 text-sm text-white placeholder-slate-500 focus:border-sky-400 focus:outline-none transition-colors"
+                />
+              </div>
+            </div>
+
+            <!-- شرح مشکل یا پروژه -->
+            <div>
+              <label for="inline-desc" class="block text-xs sm:text-sm font-bold text-slate-200 mb-2">
+                شرح مشکل حساب یا ویژگی‌های سایت/کد مورد نظر
+              </label>
+              <textarea
+                id="inline-desc"
+                rows="4"
+                required
+                placeholder="توضیح دهید چه مشکلی پیش آمده یا چه نوع سایت/ابزاری نیاز دارید..."
+                class="w-full rounded-2xl border border-slate-700/90 bg-obsidian/90 px-4 py-3 text-sm text-white placeholder-slate-500 focus:border-sky-400 focus:outline-none transition-colors resize-none"
+              ></textarea>
+            </div>
+
+            <!-- پیام تایید درون‌صفحه‌ای -->
+            <div id="inline-feedback" class="hidden rounded-2xl border border-emerald-400/35 bg-emerald-500/10 p-4 text-xs sm:text-sm text-emerald-200 leading-7"></div>
+
+            <!-- دکمه ثبت سفارش -->
+            <button
+              type="submit"
+              class="w-full rounded-2xl bg-gradient-to-l from-sky-500 to-blue-500 px-6 py-3.5 text-sm sm:text-base font-bold text-white shadow-lg shadow-sky-500/25 hover:brightness-110 active:scale-[0.99] transition-all cursor-pointer"
+            >
+              ثبت درخواست و نمایش خلاصه سفارش
+            </button>
+          </form>
+
+          <!-- کارت خلاصه لحظه‌ای سفارش و کپی متن -->
+          <div class="lg:col-span-5 glass-panel rounded-3xl p-6 sm:p-7 space-y-5 reveal-item">
+            <div class="flex items-center justify-between border-b border-slate-800/80 pb-4">
+              <h3 class="text-base sm:text-lg font-extrabold text-white">خلاصه لحظه‌ای سفارش</h3>
+              <span id="summary-urgency-badge" class="rounded-full bg-sky-500/15 border border-sky-400/30 px-3 py-1 text-xs font-bold text-sky-300">
+                فوریت: عادی
+              </span>
+            </div>
+
+            <div class="space-y-3 text-xs sm:text-sm">
+              <div class="flex items-center justify-between rounded-2xl bg-obsidian/70 px-4 py-3 border border-slate-800/70">
+                <span class="text-slate-400">خدمت انتخاب‌شده:</span>
+                <span id="summary-service" class="font-bold text-white">حل مشکل حساب تلگرام</span>
+              </div>
+
+              <div class="flex items-center justify-between rounded-2xl bg-obsidian/70 px-4 py-3 border border-slate-800/70">
+                <span class="text-slate-400">بازه شروع برآوردی:</span>
+                <span id="summary-price" class="font-bold text-sky-400">از ۳۵۰,۰۰۰ تومان</span>
+              </div>
+
+              <div class="flex items-center justify-between rounded-2xl bg-obsidian/70 px-4 py-3 border border-slate-800/70">
+                <span class="text-slate-400">تخمین زمان بررسی اولیه:</span>
+                <span id="summary-eta" class="font-bold text-emerald-400">کمتر از چند ساعت</span>
+              </div>
+            </div>
+
+            <!-- پیش‌نمایش متنی قابل کپی -->
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-bold text-slate-300">متن آماده برای ارسال/ذخیره:</span>
+                <button
+                  type="button"
+                  onclick="copyOrderSummary()"
+                  class="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-obsidian/90 hover:border-sky-400/50 px-3 py-1.5 text-xs font-bold text-sky-300 transition-colors cursor-pointer"
+                >
+                  <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                    <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                  </svg>
+                  <span id="copy-summary-label">کپی خلاصه</span>
+                </button>
+              </div>
+
+              <pre id="summary-raw-text" class="w-full overflow-x-auto rounded-2xl border border-slate-800 bg-obsidian/95 p-3.5 text-xs text-slate-300 leading-7 whitespace-pre-wrap"></pre>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== بخش نمونه پکیج‌ها و پروژه‌ها ==================== -->
+    <section id="showcase" class="py-16 sm:py-24 border-t border-slate-800/60">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+
+        <div class="max-w-2xl mb-12 reveal-item">
+          <span class="inline-block rounded-xl bg-emerald-500/10 border border-emerald-400/25 px-3 py-1 text-xs font-bold text-emerald-300 mb-3">
+            نمونه پکیج‌ها و پروژه‌ها
+          </span>
+          <h2 class="text-2xl sm:text-4xl font-black text-white leading-tight">
+            نمونه‌ای از سناریوها و خروجی‌های اجرایی
+          </h2>
+          <p class="mt-3 text-sm sm:text-base text-slate-400 leading-8">
+            تصویری شفاف از نحوه پیاده‌سازی پروژه‌های تحت وب و حل چالش‌های حساب‌های کاربری در عمل.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
+
+          <!-- نمونه ۱ -->
+          <div class="reveal-item glass-panel glass-card-hover rounded-3xl p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="rounded-lg bg-emerald-500/15 border border-emerald-400/25 px-2.5 py-1 text-[11px] font-bold text-emerald-300">
+                  توسعه وب
+                </span>
+                <span class="text-xs text-slate-400">واکنش‌گرا • سریع</span>
+              </div>
+              <h3 class="text-lg font-extrabold text-white">طراحی سایت خدماتی مدرن</h3>
+              <p class="mt-2.5 text-xs sm:text-sm text-slate-300 leading-7">
+                پیاده‌سازی لندینگ‌پیج و سایت معرفی خدمات با بخش دسته‌بندی سرویس‌ها، پرسش‌های متداول و فرم ثبت سفارش سریع برای نمایش حرفه‌ای کسب‌وکار.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between">
+              <div class="flex flex-wrap gap-1.5">
+                <span class="rounded-md bg-slate-800/90 px-2 py-0.5 text-[11px] text-slate-300">UI/UX مدرن</span>
+                <span class="rounded-md bg-slate-800/90 px-2 py-0.5 text-[11px] text-slate-300">موبایل‌محور</span>
+              </div>
+              <button
+                type="button"
+                onclick="openOrderModal('طراحی و توسعه سایت اختصاصی')"
+                class="text-xs font-bold text-sky-400 hover:text-sky-300 cursor-pointer"
+              >
+                سفارش مشابه ←
+              </button>
+            </div>
+          </div>
+
+          <!-- نمونه ۲ -->
+          <div class="reveal-item glass-panel glass-card-hover rounded-3xl p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="rounded-lg bg-sky-500/15 border border-sky-400/25 px-2.5 py-1 text-[11px] font-bold text-sky-300">
+                  تلگرام و اینستاگرام
+                </span>
+                <span class="text-xs text-slate-400">عیب‌یابی • امنیت</span>
+              </div>
+              <h3 class="text-lg font-extrabold text-white">عیب‌یابی و رفع محدودیت حساب</h3>
+              <p class="mt-2.5 text-xs sm:text-sm text-slate-300 leading-7">
+                تحلیل علت محدودیت ارسال پیام یا فعالیت در حساب، بررسی وضعیت امنیت و نشست‌ها و ارائه گام‌های اصلاحی جهت بازگشت پایدار حساب به حالت عادی.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between">
+              <div class="flex flex-wrap gap-1.5">
+                <span class="rounded-md bg-slate-800/90 px-2 py-0.5 text-[11px] text-slate-300">امنیت حساب</span>
+                <span class="rounded-md bg-slate-800/90 px-2 py-0.5 text-[11px] text-slate-300">رفع اختلال</span>
+              </div>
+              <button
+                type="button"
+                onclick="openOrderModal('حل مشکل حساب تلگرام')"
+                class="text-xs font-bold text-sky-400 hover:text-sky-300 cursor-pointer"
+              >
+                سفارش مشابه ←
+              </button>
+            </div>
+          </div>
+
+          <!-- نمونه ۳ -->
+          <div class="reveal-item glass-panel glass-card-hover rounded-3xl p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="rounded-lg bg-blue-500/15 border border-blue-400/25 px-2.5 py-1 text-[11px] font-bold text-blue-300">
+                  برنامه‌نویسی
+                </span>
+                <span class="text-xs text-slate-400">ابزار • منطق سفارشی</span>
+              </div>
+              <h3 class="text-lg font-extrabold text-white">پیاده‌سازی ابزار و فرم تعاملی تحت وب</h3>
+              <p class="mt-2.5 text-xs sm:text-sm text-slate-300 leading-7">
+                ساخت ماشین‌حساب و فرم برآورد آنلاین، اعتبارسنجی ورودی‌ها و اسکریپت‌های کاربردی برای ساده‌سازی تعامل کاربران و خودکارسازی کارهای روزمره.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between">
+              <div class="flex flex-wrap gap-1.5">
+                <span class="rounded-md bg-slate-800/90 px-2 py-0.5 text-[11px] text-slate-300">کد سفارشی</span>
+                <span class="rounded-md bg-slate-800/90 px-2 py-0.5 text-[11px] text-slate-300">تعاملی</span>
+              </div>
+              <button
+                type="button"
+                onclick="openOrderModal('برنامه‌نویسی و کدنویسی سفارشی')"
+                class="text-xs font-bold text-sky-400 hover:text-sky-300 cursor-pointer"
+              >
+                سفارش مشابه ←
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== بخش روند کار (۴ مرحله) ==================== -->
+    <section id="workflow" class="py-16 sm:py-24 border-t border-slate-800/60">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+
+        <div class="max-w-2xl mb-12 reveal-item">
+          <span class="inline-block rounded-xl bg-sky-500/10 border border-sky-400/25 px-3 py-1 text-xs font-bold text-sky-300 mb-3">
+            چطور کارها پیش می‌ره؟
+          </span>
+          <h2 class="text-2xl sm:text-4xl font-black text-white leading-tight">
+            مسیر شفاف از ثبت درخواست تا تحویل نهایی
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+
+          <!-- مرحله ۱ -->
+          <div class="reveal-item glass-panel rounded-3xl p-6 relative">
+            <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-sky-500/15 border border-sky-400/30 text-sm font-black text-sky-400 mb-4">
+              ۰۱
+            </span>
+            <h3 class="text-base font-extrabold text-white">بررسی اولیه و مشاوره</h3>
+            <p class="mt-2 text-xs sm:text-sm text-slate-400 leading-7">
+              شرح مشکل حساب یا نیاز پروژه شما بررسی می‌شود تا راهکار دقیق و امکان‌سنجی فنی مشخص گردد.
+            </p>
+          </div>
+
+          <!-- مرحله ۲ -->
+          <div class="reveal-item glass-panel rounded-3xl p-6 relative">
+            <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-blue-500/15 border border-blue-400/30 text-sm font-black text-blue-400 mb-4">
+              ۰۲
+            </span>
+            <h3 class="text-base font-extrabold text-white">اعلام شفاف هزینه و زمان</h3>
+            <p class="mt-2 text-xs sm:text-sm text-slate-400 leading-7">
+              پیش از شروع اجرا، هزینه دقیق به تومان و بازه زمانی تقریبی تحویل به‌صورت شفاف به شما اعلام می‌شود.
+            </p>
+          </div>
+
+          <!-- مرحله ۳ -->
+          <div class="reveal-item glass-panel rounded-3xl p-6 relative">
+            <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-500/15 border border-emerald-400/30 text-sm font-black text-emerald-400 mb-4">
+              ۰۳
+            </span>
+            <h3 class="text-base font-extrabold text-white">اجرا و پیاده‌سازی دقیق</h3>
+            <p class="mt-2 text-xs sm:text-sm text-slate-400 leading-7">
+              عملیات رفع مشکل حساب با رعایت اصول امنیتی یا کدنویسی و طراحی سایت با دقت بالا انجام می‌گیرد.
+            </p>
+          </div>
+
+          <!-- مرحله ۴ -->
+          <div class="reveal-item glass-panel rounded-3xl p-6 relative">
+            <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-cyan-500/15 border border-cyan-400/30 text-sm font-black text-cyan-400 mb-4">
+              ۰۴
+            </span>
+            <h3 class="text-base font-extrabold text-white">تحویل و پشتیبانی</h3>
+            <p class="mt-2 text-xs sm:text-sm text-slate-400 leading-7">
+              خروجی نهایی تست و تحویل داده می‌شود و راهنمایی‌ها و پشتیبانی لازم پس از تحویل در کنار شماست.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== بخش سوالات متداول (FAQ) ==================== -->
+    <section id="faq" class="py-16 sm:py-24 border-t border-slate-800/60">
+      <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+
+        <div class="text-center max-w-2xl mx-auto mb-12 reveal-item">
+          <span class="inline-block rounded-xl bg-blue-500/10 border border-blue-400/25 px-3 py-1 text-xs font-bold text-blue-300 mb-3">
+            سوالات متداول
+          </span>
+          <h2 class="text-2xl sm:text-4xl font-black text-white">
+            پاسخ به پرتکرارترین پرسش‌ها
+          </h2>
+        </div>
+
+        <div id="faq-list" class="space-y-3.5 reveal-item">
+
+          <!-- سوال ۱ -->
+          <div class="faq-item glass-panel rounded-2xl overflow-hidden">
+            <button
+              type="button"
+              aria-expanded="false"
+              class="faq-trigger flex w-full items-center justify-between gap-4 px-5 py-4 sm:px-6 sm:py-5 text-right text-sm sm:text-base font-bold text-white hover:text-sky-300 transition-colors cursor-pointer"
+            >
+              <span>آیا برای حل مشکل تلگرام یا اینستاگرام همیشه نیاز به رمز عبور اصلی هست؟</span>
+              <svg class="faq-chevron h-5 w-5 shrink-0 text-sky-400 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div class="faq-content hidden px-5 pb-5 sm:px-6 text-xs sm:text-sm text-slate-300 leading-8 border-t border-slate-800/70 pt-3.5">
+              خیر. در بسیاری از موارد بررسی مشکل از طریق اسکرین‌شات، پیام خطا یا راهنمایی گام‌به‌گام انجام می‌شود و در مراحل غیرضروری نیازی به رمز عبور اصلی نیست. حتی در مواردی که تنظیم یا بررسی مستقیم لازم باشد، پیش از هر اقدام روی امنیت و محرمانگی حساب هماهنگی کامل صورت می‌گیرد.
+            </div>
+          </div>
+
+          <!-- سوال ۲ -->
+          <div class="faq-item glass-panel rounded-2xl overflow-hidden">
+            <button
+              type="button"
+              aria-expanded="false"
+              class="faq-trigger flex w-full items-center justify-between gap-4 px-5 py-4 sm:px-6 sm:py-5 text-right text-sm sm:text-base font-bold text-white hover:text-sky-300 transition-colors cursor-pointer"
+            >
+              <span>امنیت و محرمانگی اطلاعات من چگونه حفظ می‌شود؟</span>
+              <svg class="faq-chevron h-5 w-5 shrink-0 text-sky-400 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div class="faq-content hidden px-5 pb-5 sm:px-6 text-xs sm:text-sm text-slate-300 leading-8 border-t border-slate-800/70 pt-3.5">
+              تمامی اطلاعات حساب‌ها، پیام‌ها، فایل‌ها و جزئیات پروژه شما کاملاً محرمانه باقی می‌ماند و تحت هیچ شرایطی در اختیار شخص یا منبع دیگری قرار نمی‌گیرد.
+            </div>
+          </div>
+
+          <!-- سوال ۳ -->
+          <div class="faq-item glass-panel rounded-2xl overflow-hidden">
+            <button
+              type="button"
+              aria-expanded="false"
+              class="faq-trigger flex w-full items-center justify-between gap-4 px-5 py-4 sm:px-6 sm:py-5 text-right text-sm sm:text-base font-bold text-white hover:text-sky-300 transition-colors cursor-pointer"
+            >
+              <span>انجام هر سفارش چقدر زمان می‌برد؟</span>
+              <svg class="faq-chevron h-5 w-5 shrink-0 text-sky-400 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div class="faq-content hidden px-5 pb-5 sm:px-6 text-xs sm:text-sm text-slate-300 leading-8 border-t border-slate-800/70 pt-3.5">
+              زمان انجام کار به نوع خدمت بستگی دارد؛ بررسی و اقدام اولیه برای مشکلات حساب‌ها معمولاً در کوتاه‌ترین زمان ممکن انجام می‌شود، در حالی که طراحی سایت اختصاصی یا کدنویسی ماژول‌های بزرگ‌تر بسته به امکانات درخواستی زمان‌بندی مشخصی دارد که قبل از شروع اعلام می‌گردد.
+            </div>
+          </div>
+
+          <!-- سوال ۴ -->
+          <div class="faq-item glass-panel rounded-2xl overflow-hidden">
+            <button
+              type="button"
+              aria-expanded="false"
+              class="faq-trigger flex w-full items-center justify-between gap-4 px-5 py-4 sm:px-6 sm:py-5 text-right text-sm sm:text-base font-bold text-white hover:text-sky-300 transition-colors cursor-pointer"
+            >
+              <span>نحوه پرداخت و پشتیبانی بعد از تحویل چگونه است؟</span>
+              <svg class="faq-chevron h-5 w-5 shrink-0 text-sky-400 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div class="faq-content hidden px-5 pb-5 sm:px-6 text-xs sm:text-sm text-slate-300 leading-8 border-t border-slate-800/70 pt-3.5">
+              پس از تایید شرح کار و هزینه توافقی (به تومان)، مراحل پرداخت هماهنگ می‌شود و پس از تحویل نهایی نیز امکان رفع ایرادات احتمالی و پاسخ‌گویی پشتیبانی طبق توافق انجام کار فراهم است.
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== فوتر ==================== -->
+  <footer class="border-t border-slate-800/80 bg-midnight/70 py-10">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+
+        <div class="max-w-md">
+          <div class="flex items-center gap-2.5">
+            <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-sky-500/15 border border-sky-400/30 text-sky-400 text-xs font-black">
+              NX
+            </span>
+            <span class="text-base font-extrabold text-white">Veyronix</span>
+          </div>
+          <p class="mt-2.5 text-xs sm:text-sm text-slate-400 leading-7">
+            پلتفرم تخصصی Veyronix (<span dir="ltr" class="text-sky-400 font-medium">veyronix.ir</span>) برای طراحی سایت اختصاصی، برنامه‌نویسی سفارشی و حل اصولی مشکلات حساب‌های تلگرام و اینستاگرام.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-5 text-xs sm:text-sm text-slate-300">
+          <a href="#services" class="hover:text-sky-400 transition-colors">خدمات</a>
+          <a href="#showcase" class="hover:text-sky-400 transition-colors">نمونه‌کارها</a>
+          <a href="#workflow" class="hover:text-sky-400 transition-colors">روند کار</a>
+          <a href="#faq" class="hover:text-sky-400 transition-colors">سوالات متداول</a>
+          <button
+            type="button"
+            onclick="openOrderModal()"
+            class="rounded-xl bg-sky-500/15 border border-sky-400/30 px-3.5 py-2 text-xs font-bold text-sky-300 hover:bg-sky-500 hover:text-white transition-all cursor-pointer"
+          >
+            ثبت سفارش
+          </button>
+        </div>
+
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-slate-800/70 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+        <span>© ۱۴۰۵ Veyronix (veyronix.ir) — تمامی حقوق محفوظ است.</span>
+        <span>طراحی شده با فونت وزیرمتن و رابط کاربری مدرن</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== مودال ثبت سفارش سریع ==================== -->
+  <div
+    id="order-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm"
+  >
+    <div id="order-modal-panel" class="relative w-full max-w-xl rounded-3xl border border-slate-700/90 bg-midnight p-6 sm:p-7 shadow-2xl max-h-[92vh] overflow-y-auto">
+
+      <!-- هدر مودال -->
+      <div class="flex items-center justify-between border-b border-slate-800 pb-4 mb-5">
+        <div>
+          <h3 id="modal-title" class="text-lg sm:text-xl font-extrabold text-white">ثبت سفارش و درخواست مشاوره</h3>
+          <p class="mt-1 text-xs text-slate-400">جزئیات را وارد کنید تا سریع‌تر بررسی شود.</p>
+        </div>
+        <button
+          type="button"
+          id="close-modal-btn"
+          aria-label="بستن پنجره"
+          class="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-700 bg-obsidian/80 text-slate-300 hover:border-rose-400/50 hover:text-rose-300 transition-colors cursor-pointer"
+        >
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <!-- فرم داخل مودال -->
+      <form id="modal-order-form" class="space-y-4">
+        <div>
+          <label for="modal-service" class="block text-xs font-bold text-slate-200 mb-1.5">انتخاب خدمت</label>
+          <select
+            id="modal-service"
+            class="w-full rounded-2xl border border-slate-700 bg-obsidian px-4 py-3 text-sm text-white focus:border-sky-400 focus:outline-none"
+          >
+            <option value="حل مشکل حساب تلگرام">حل مشکل حساب تلگرام (شروع از ۳۵۰,۰۰۰ تومان)</option>
+            <option value="حل مشکل حساب اینستاگرام">حل مشکل حساب اینستاگرام (شروع از ۴۰۰,۰۰۰ تومان)</option>
+            <option value="طراحی و توسعه سایت اختصاصی">طراحی و توسعه سایت اختصاصی (شروع از ۳,۵۰۰,۰۰۰ تومان)</option>
+            <option value="برنامه‌نویسی و کدنویسی سفارشی">برنامه‌نویسی و کدنویسی سفارشی (شروع از ۱,۲۰۰,۰۰۰ تومان)</option>
+          </select>
+        </div>
+
+        <div>
+          <span class="block text-xs font-bold text-slate-200 mb-1.5">فوریت</span>
+          <div class="grid grid-cols-2 gap-3">
+            <button
+              type="button"
+              data-modal-urgency="عادی"
+              class="modal-urgency-btn rounded-xl border border-sky-400 bg-sky-500/15 py-2.5 text-xs font-bold text-white cursor-pointer"
+            >
+              عادی
+            </button>
+            <button
+              type="button"
+              data-modal-urgency="فوری"
+              class="modal-urgency-btn rounded-xl border border-slate-700 bg-obsidian py-2.5 text-xs font-bold text-slate-300 cursor-pointer"
+            >
+              فوری
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label for="modal-name" class="block text-xs font-bold text-slate-200 mb-1.5">نام شما</label>
+            <input
+              id="modal-name"
+              type="text"
+              required
+              placeholder="نام و نام خانوادگی"
+              class="w-full rounded-2xl border border-slate-700 bg-obsidian px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:border-sky-400 focus:outline-none"
+            />
+          </div>
+          <div>
+            <label for="modal-contact" class="block text-xs font-bold text-slate-200 mb-1.5">راه ارتباطی (تلگرام / تلفن)</label>
+            <input
+              id="modal-contact"
+              type="text"
+              required
+              placeholder="@id یا شماره تماس"
+              class="w-full rounded-2xl border border-slate-700 bg-obsidian px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:border-sky-400 focus:outline-none"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label for="modal-desc" class="block text-xs font-bold text-slate-200 mb-1.5">توضیحات</label>
+          <textarea
+            id="modal-desc"
+            rows="3"
+            required
+            placeholder="مشکل حساب یا توضیح کوتاه درباره سایت/کد مورد نیاز..."
+            class="w-full rounded-2xl border border-slate-700 bg-obsidian px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:border-sky-400 focus:outline-none resize-none"
+          ></textarea>
+        </div>
+
+        <div id="modal-feedback" class="hidden rounded-2xl border border-emerald-400/35 bg-emerald-500/10 p-3.5 text-xs text-emerald-200 leading-7"></div>
+
+        <div class="flex items-center gap-3 pt-2">
+          <button
+            type="submit"
+            class="flex-1 rounded-2xl bg-gradient-to-l from-sky-500 to-blue-500 py-3 text-sm font-bold text-white shadow-lg shadow-sky-500/20 hover:brightness-110 transition-all cursor-pointer"
+          >
+            ارسال و ثبت درخواست
+          </button>
+          <button
+            type="button"
+            onclick="closeOrderModal()"
+            class="rounded-2xl border border-slate-700 bg-obsidian px-4 py-3 text-xs font-bold text-slate-300 hover:text-white transition-colors cursor-pointer"
+          >
+            بستن
+          </button>
+        </div>
+      </form>
+
+    </div>
+  </div>
+
+  <!-- Supabase client (publishable key is intended for browser use; protect data with RLS) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <!-- ==================== اسکریپت تعاملی سایت ==================== -->
+  <script>
+    const SUPABASE_URL = 'https://obxynrnuhenglkwycbpf.supabase.co';
+    const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_xlZbnWnAkbRNOufjY8_BFw_H6vl1-EH';
+    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
+    // هر دو فرم از این تابع برای ذخیره درخواست در جدول public.requests استفاده می‌کنند.
+    async function saveRequest({ service, priority, name, contact, description }) {
+      const { error } = await supabaseClient.from('requests').insert({
+        service,
+        priority,
+        name,
+        contact,
+        description
+      });
+      if (error) throw error;
+    }
+    // داده‌های مرجع خدمات برای نمایش برآورد و خلاصه لحظه‌ای
+    const SERVICE_META = {
+      'حل مشکل حساب تلگرام': {
+        startingPrice: 'از ۳۵۰,۰۰۰ تومان',
+        normalEta: 'بررسی در کمتر از چند ساعت',
+        urgentEta: 'اولویت فوری (رسیدگی سریع)',
+      },
+      'حل مشکل حساب اینستاگرام': {
+        startingPrice: 'از ۴۰۰,۰۰۰ تومان',
+        normalEta: 'بررسی در کمتر از چند ساعت',
+        urgentEta: 'اولویت فوری (رسیدگی سریع)',
+      },
+      'طراحی و توسعه سایت اختصاصی': {
+        startingPrice: 'از ۳,۵۰۰,۰۰۰ تومان',
+        normalEta: 'مشاوره و برآورد دقیق ظرف ۲۴ ساعت',
+        urgentEta: 'هماهنگی سریع زمان‌بندی پروژه',
+      },
+      'برنامه‌نویسی و کدنویسی سفارشی': {
+        startingPrice: 'از ۱,۲۰۰,۰۰۰ تومان',
+        normalEta: 'بررسی نیازمندی فنی ظرف ۱۲ تا ۲۴ ساعت',
+        urgentEta: 'رسیدگی در اولویت بالا',
+      },
+    };
+
+    // خواندن قیمت‌ها و تخفیف‌ها از جدول service_prices؛ در صورت خطا قیمت‌های پیش‌فرض حفظ می‌شوند.
+    const SERVICE_PRICE_CONFIG = {
+      'telegram': { service: 'حل مشکل حساب تلگرام', defaultPrice: '۳۵۰,۰۰۰' },
+      'instagram': { service: 'حل مشکل حساب اینستاگرام', defaultPrice: '۴۰۰,۰۰۰' },
+      'website': { service: 'طراحی و توسعه سایت اختصاصی', defaultPrice: '۳,۵۰۰,۰۰۰' },
+      'programming': { service: 'برنامه‌نویسی و کدنویسی سفارشی', defaultPrice: '۱,۲۰۰,۰۰۰' }
+    };
+    const servicePriceData = {};
+    const tomanFormatter = new Intl.NumberFormat('fa-IR');
+
+    function getServicePriceLabel(serviceName) {
+      const item = Object.values(servicePriceData).find(x => x.service_name === serviceName);
+      if (!item) return SERVICE_META[serviceName]?.startingPrice || 'پس از بررسی اعلام می‌شود';
+      const base = Number(item.price) || 0;
+      const discount = item.discount_active ? Number(item.discount_percent) || 0 : 0;
+      const finalPrice = Math.round(base * (1 - discount / 100));
+      return `از ${tomanFormatter.format(finalPrice)} تومان${discount > 0 ? ` (با ${tomanFormatter.format(discount)}٪ تخفیف)` : ''}`;
+    }
+
+    function renderServicePrices() {
+      Object.values(SERVICE_PRICE_CONFIG).forEach(config => {
+        const item = servicePriceData[config.service];
+        if (!item) return;
+        const label = getServicePriceLabel(config.service);
+        if (SERVICE_META[config.service]) SERVICE_META[config.service].startingPrice = label;
+
+        // قیمت روی کارت‌های خدمات
+        document.querySelectorAll('#services article').forEach(article => {
+          const heading = article.querySelector('h3');
+          const priceBadge = article.querySelector('span.rounded-full');
+          if (heading && priceBadge && heading.textContent.trim() === config.service) {
+            priceBadge.textContent = item.is_active ? label.replace(/^از /, 'شروع از ') : 'فعلاً غیرفعال';
+          }
+        });
+
+        // گزینه‌های هر دو فرم سفارش
+        ['inline-service', 'modal-service'].forEach(id => {
+          const select = document.getElementById(id);
+          const option = select && Array.from(select.options).find(o => o.value === config.service);
+          if (option) option.textContent = `${config.service} (${item.is_active ? label : 'فعلاً غیرفعال'})`;
+        });
+      });
+      refreshOrderSummary();
+    }
+
+    async function loadServicePrices() {
+      try {
+        const { data, error } = await supabaseClient
+          .from('service_prices')
+          .select('service_key, service_name, price, discount_percent, discount_active, is_active, offer_text');
+        if (error) throw error;
+        (data || []).forEach(item => {
+          const config = SERVICE_PRICE_CONFIG[item.service_key];
+          if (config) servicePriceData[config.service] = item;
+        });
+        renderServicePrices();
+      } catch (error) {
+        console.warn('Could not load service prices; using built-in defaults.', error);
+      }
+    }
+    loadServicePrices();
+
+    let inlineUrgency = 'عادی';
+    let modalUrgency = 'عادی';
+
+    // مدیریت منوی موبایل
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const menuIconOpen = document.getElementById('menu-icon-open');
+    const menuIconClose = document.getElementById('menu-icon-close');
+
+    if (mobileMenuBtn && mobileMenu) {
+      mobileMenuBtn.addEventListener('click', () => {
+        const isHidden = mobileMenu.classList.contains('hidden');
+        mobileMenu.classList.toggle('hidden', !isHidden);
+        mobileMenuBtn.setAttribute('aria-expanded', String(isHidden));
+        menuIconOpen.classList.toggle('hidden', isHidden);
+        menuIconClose.classList.toggle('hidden', !isHidden);
+      });
+
+      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+          mobileMenuBtn.setAttribute('aria-expanded', 'false');
+          menuIconOpen.classList.remove('hidden');
+          menuIconClose.classList.add('hidden');
+        });
+      });
+    }
+
+    // به‌روزرسانی کارت خلاصه سفارش بر اساس انتخاب‌های کاربر
+    function refreshOrderSummary() {
+      const serviceSelect = document.getElementById('inline-service');
+      const nameInput = document.getElementById('inline-name');
+      const contactInput = document.getElementById('inline-contact');
+      const descInput = document.getElementById('inline-desc');
+
+      const selectedService = serviceSelect ? serviceSelect.value : 'حل مشکل حساب تلگرام';
+      const meta = SERVICE_META[selectedService] || SERVICE_META['حل مشکل حساب تلگرام'];
+
+      const summaryServiceEl = document.getElementById('summary-service');
+      const summaryPriceEl = document.getElementById('summary-price');
+      const summaryEtaEl = document.getElementById('summary-eta');
+      const summaryUrgencyBadge = document.getElementById('summary-urgency-badge');
+      const summaryRawText = document.getElementById('summary-raw-text');
+
+      if (summaryServiceEl) summaryServiceEl.textContent = selectedService;
+      if (summaryPriceEl) summaryPriceEl.textContent = meta.startingPrice;
+      if (summaryEtaEl) {
+        summaryEtaEl.textContent = inlineUrgency === 'فوری' ? meta.urgentEta : meta.normalEta;
+      }
+      if (summaryUrgencyBadge) {
+        summaryUrgencyBadge.textContent = `فوریت: ${inlineUrgency}`;
+        if (inlineUrgency === 'فوری') {
+          summaryUrgencyBadge.className = 'rounded-full bg-amber-500/15 border border-amber-400/35 px-3 py-1 text-xs font-bold text-amber-300';
+        } else {
+          summaryUrgencyBadge.className = 'rounded-full bg-sky-500/15 border border-sky-400/30 px-3 py-1 text-xs font-bold text-sky-300';
+        }
+      }
+
+      const nameVal = nameInput && nameInput.value.trim() ? nameInput.value.trim() : 'ثبت‌نشده';
+      const contactVal = contactInput && contactInput.value.trim() ? contactInput.value.trim() : 'ثبت‌نشده';
+      const descVal = descInput && descInput.value.trim() ? descInput.value.trim() : 'توضیحات هنوز وارد نشده است.';
+
+      if (summaryRawText) {
+        summaryRawText.textContent =
+`درخواست سفارش جدید — Veyronix (veyronix.ir):
+• خدمت: ${selectedService}
+• شروع برآورد: ${meta.startingPrice}
+• فوریت: ${inlineUrgency}
+• نام: ${nameVal}
+• راه ارتباطی: ${contactVal}
+• شرح: ${descVal}`;
+      }
+    }
+
+    // رویدادهای تغییر در فرم درون‌صفحه‌ای
+    ['inline-service', 'inline-name', 'inline-contact', 'inline-desc'].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.addEventListener('input', refreshOrderSummary);
+        el.addEventListener('change', refreshOrderSummary);
+      }
+    });
+
+    // دکمه‌های فوریت در فرم اصلی
+    document.querySelectorAll('.inline-urgency-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        inlineUrgency = btn.getAttribute('data-urgency') || 'عادی';
+        document.querySelectorAll('.inline-urgency-btn').forEach((b) => {
+          const active = b.getAttribute('data-urgency') === inlineUrgency;
+          b.className = active
+            ? 'inline-urgency-btn rounded-2xl border border-sky-400 bg-sky-500/15 px-4 py-3 text-xs sm:text-sm font-bold text-white transition-all cursor-pointer text-center'
+            : 'inline-urgency-btn rounded-2xl border border-slate-700/80 bg-obsidian/70 px-4 py-3 text-xs sm:text-sm font-bold text-slate-300 hover:border-amber-400/50 transition-all cursor-pointer text-center';
+        });
+        refreshOrderSummary();
+      });
+    });
+
+    // ارسال فرم اصلی و ذخیره واقعی در Supabase
+    const inlineOrderForm = document.getElementById('inline-order-form');
+    if (inlineOrderForm) {
+      inlineOrderForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const feedback = document.getElementById('inline-feedback');
+        const submitButton = inlineOrderForm.querySelector('button[type="submit"]');
+        const serviceVal = document.getElementById('inline-service').value;
+        const nameVal = document.getElementById('inline-name').value.trim();
+        const contactVal = document.getElementById('inline-contact').value.trim();
+        const descriptionVal = document.getElementById('inline-desc').value.trim();
+        if (feedback) {
+          feedback.classList.remove('hidden');
+          feedback.textContent = 'در حال ارسال درخواست...';
+        }
+        if (submitButton) submitButton.disabled = true;
+        try {
+          await saveRequest({ service: serviceVal, priority: inlineUrgency, name: nameVal, contact: contactVal, description: descriptionVal });
+          if (feedback) feedback.textContent = `درخواست شما با موفقیت در Veyronix ثبت شد، ${nameVal}.`;
+          inlineOrderForm.reset();
+          inlineUrgency = 'عادی';
+          document.querySelectorAll('.inline-urgency-btn').forEach((b) => {
+            const active = b.getAttribute('data-urgency') === 'عادی';
+            b.className = active
+              ? 'inline-urgency-btn rounded-2xl border border-sky-400 bg-sky-500/15 px-4 py-3 text-xs sm:text-sm font-bold text-white transition-all cursor-pointer text-center'
+              : 'inline-urgency-btn rounded-2xl border border-slate-700/80 bg-obsidian/70 px-4 py-3 text-xs sm:text-sm font-bold text-slate-300 hover:border-amber-400/50 transition-all cursor-pointer text-center';
+          });
+          refreshOrderSummary();
+        } catch (error) {
+          console.error('Supabase insert error:', error);
+          if (feedback) feedback.textContent = 'ثبت درخواست انجام نشد. تنظیمات دسترسی جدول (RLS) و اتصال اینترنت را بررسی کنید.';
+        } finally {
+          if (submitButton) submitButton.disabled = false;
+        }
+      });
+    }
+
+    // کپی کردن خلاصه سفارش با سازگاری کامل در محیط‌های محدود
+    function copyOrderSummary() {
+      const rawEl = document.getElementById('summary-raw-text');
+      const labelEl = document.getElementById('copy-summary-label');
+      if (!rawEl) return;
+
+      const textToCopy = rawEl.textContent || '';
+      try {
+        const tempTextarea = document.createElement('textarea');
+        tempTextarea.value = textToCopy;
+        tempTextarea.setAttribute('readonly', '');
+        tempTextarea.style.position = 'fixed';
+        tempTextarea.style.opacity = '0';
+        document.body.appendChild(tempTextarea);
+        tempTextarea.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempTextarea);
+
+        if (labelEl) {
+          const prevText = labelEl.textContent;
+          labelEl.textContent = 'کپی شد ✓';
+          setTimeout(() => {
+            labelEl.textContent = prevText;
+          }, 2000);
+        }
+      } catch (err) {
+        if (labelEl) labelEl.textContent = 'امکان کپی فراهم نشد';
+      }
+    }
+
+    // کنترل مودال سفارش سریع
+    const orderModal = document.getElementById('order-modal');
+    const closeModalBtn = document.getElementById('close-modal-btn');
+
+    function openOrderModal(preselectedService) {
+      if (!orderModal) return;
+      const modalService = document.getElementById('modal-service');
+      const modalFeedback = document.getElementById('modal-feedback');
+      if (modalFeedback) modalFeedback.classList.add('hidden');
+
+      if (preselectedService && modalService) {
+        modalService.value = preselectedService;
+      }
+
+      orderModal.classList.remove('hidden');
+      orderModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeOrderModal() {
+      if (!orderModal) return;
+      orderModal.classList.add('hidden');
+      orderModal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    if (closeModalBtn) {
+      closeModalBtn.addEventListener('click', closeOrderModal);
+    }
+
+    if (orderModal) {
+      orderModal.addEventListener('click', (e) => {
+        if (e.target === orderModal) {
+          closeOrderModal();
+        }
+      });
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && orderModal && !orderModal.classList.contains('hidden')) {
+        closeOrderModal();
+      }
+    });
+
+    // دکمه‌های فوریت داخل مودال
+    document.querySelectorAll('.modal-urgency-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        modalUrgency = btn.getAttribute('data-modal-urgency') || 'عادی';
+        document.querySelectorAll('.modal-urgency-btn').forEach((b) => {
+          const active = b.getAttribute('data-modal-urgency') === modalUrgency;
+          b.className = active
+            ? 'modal-urgency-btn rounded-xl border border-sky-400 bg-sky-500/15 py-2.5 text-xs font-bold text-white cursor-pointer'
+            : 'modal-urgency-btn rounded-xl border border-slate-700 bg-obsidian py-2.5 text-xs font-bold text-slate-300 cursor-pointer';
+        });
+      });
+    });
+
+    // ارسال فرم مودال و ذخیره واقعی در Supabase
+    const modalOrderForm = document.getElementById('modal-order-form');
+    if (modalOrderForm) {
+      modalOrderForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const serviceVal = document.getElementById('modal-service').value;
+        const nameVal = document.getElementById('modal-name').value.trim();
+        const contactVal = document.getElementById('modal-contact').value.trim();
+        const descriptionVal = document.getElementById('modal-desc').value.trim();
+        const feedback = document.getElementById('modal-feedback');
+        const submitButton = modalOrderForm.querySelector('button[type="submit"]');
+        if (feedback) {
+          feedback.classList.remove('hidden');
+          feedback.textContent = 'در حال ارسال درخواست...';
+        }
+        if (submitButton) submitButton.disabled = true;
+        try {
+          await saveRequest({ service: serviceVal, priority: modalUrgency, name: nameVal, contact: contactVal, description: descriptionVal });
+          // همگام‌سازی مقادیر با بخش خلاصه سفارش
+          const inlineService = document.getElementById('inline-service');
+          const inlineName = document.getElementById('inline-name');
+          const inlineContact = document.getElementById('inline-contact');
+          const inlineDesc = document.getElementById('inline-desc');
+          if (inlineService) inlineService.value = serviceVal;
+          if (inlineName) inlineName.value = nameVal;
+          if (inlineContact) inlineContact.value = contactVal;
+          if (inlineDesc) inlineDesc.value = descriptionVal;
+          inlineUrgency = modalUrgency;
+          refreshOrderSummary();
+          if (feedback) feedback.textContent = `درخواست ${nameVal} با موفقیت در Veyronix ثبت شد.`;
+          modalOrderForm.reset();
+          modalUrgency = 'عادی';
+        } catch (error) {
+          console.error('Supabase insert error:', error);
+          if (feedback) feedback.textContent = 'ثبت درخواست انجام نشد. تنظیمات دسترسی جدول (RLS) و اتصال اینترنت را بررسی کنید.';
+        } finally {
+          if (submitButton) submitButton.disabled = false;
+        }
+      });
+    }
+
+    // آکاردئون سوالات متداول (FAQ)
+    document.querySelectorAll('.faq-trigger').forEach((trigger) => {
+      trigger.addEventListener('click', () => {
+        const item = trigger.closest('.faq-item');
+        if (!item) return;
+        const content = item.querySelector('.faq-content');
+        const chevron = item.querySelector('.faq-chevron');
+        const isExpanded = trigger.getAttribute('aria-expanded') === 'true';
+
+        trigger.setAttribute('aria-expanded', String(!isExpanded));
+        if (content) content.classList.toggle('hidden', isExpanded);
+        if (chevron) chevron.classList.toggle('rotate-180', !isExpanded);
+      });
+    });
+
+    // انیمیشن نرم ظاهر شدن بخش‌ها هنگام اسکرول با IntersectionObserver
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+
+    document.querySelectorAll('.reveal-item').forEach((el) => {
+      revealObserver.observe(el);
+    });
+
+    // مقداردهی اولیه خلاصه سفارش در لحظه بارگذاری صفحه
+    refreshOrderSummary();
+  </script>
+
+<!-- Veyronix Online Support Widget -->
+<div class="nx-support-wrap" dir="rtl">
+  <section class="nx-support-panel" id="nx-support-panel" aria-label="پشتیبانی آنلاین" aria-hidden="true">
+    <div class="nx-support-head">
+      <div class="nx-support-avatar" aria-hidden="true">
+        <svg viewBox="0 0 48 48" fill="none">
+          <path d="M9 25v-3a15 15 0 0 1 30 0v3" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/>
+          <rect x="6" y="22" width="8" height="14" rx="4" fill="#10243D" stroke="#fff" stroke-width="2"/>
+          <rect x="34" y="22" width="8" height="14" rx="4" fill="#10243D" stroke="#fff" stroke-width="2"/>
+          <path d="M36 35c-2 5-6 7-12 7" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="23" cy="16" r="7" fill="#ffe0bd"/>
+          <path d="M15.5 16c.3-6 3.6-9 8-9 4.4 0 7.3 3 7.8 8-2.1-.2-4.5-1.4-6.1-3.2-1.9 2.3-5.2 3.7-9.7 4.2Z" fill="#26334f"/>
+          <path d="M13 39c1.2-6.2 4.7-9 10-9s8.8 2.8 10 9" fill="#e2e8f0"/>
+        </svg>
+      </div>
+      <div>
+        <div style="font-weight:800;color:#fff;font-size:14px">پشتیبانی آنلاین Veyronix</div>
+        <div style="font-size:11px;color:#6ee7b7;margin-top:3px">● آماده پاسخ‌گویی به شما</div>
+      </div>
+      <button class="nx-support-close" id="nx-support-close" type="button" aria-label="بستن">×</button>
+    </div>
+    <div class="nx-support-body">
+      <div class="nx-support-msg">سلام! 👋 پیام خودت رو بنویس تا در سیستم پشتیبانی Veyronix ثبت بشه.</div>
+      <div id="nx-support-thread" aria-live="polite" style="display:grid;gap:8px;max-height:230px;overflow:auto;margin-top:12px"></div>
+      <form id="nx-support-form" style="margin-top:14px;display:grid;gap:10px">
+        <input id="nx-support-name" type="text" maxlength="80" placeholder="نام شما (اختیاری)"
+          style="width:100%;box-sizing:border-box;border:1px solid #334155;background:#080f20;color:#fff;border-radius:12px;padding:11px 12px;font:inherit;font-size:12px">
+        <textarea id="nx-support-message" required maxlength="2000" rows="4" placeholder="پیام خود را بنویسید..."
+          style="width:100%;box-sizing:border-box;resize:vertical;border:1px solid #334155;background:#080f20;color:#fff;border-radius:12px;padding:11px 12px;font:inherit;font-size:12px;line-height:1.8"></textarea>
+        <div id="nx-support-feedback" role="status" aria-live="polite" style="font-size:11px;color:#94a3b8;line-height:1.8"></div>
+        <button id="nx-support-send" class="nx-support-action primary" type="submit" style="border:0;cursor:pointer;font-family:inherit">ارسال پیام <span>←</span></button>
+      </form>
+      <a class="nx-support-action secondary" href="#faq">مشاهده سوالات متداول</a>
+      <div style="text-align:center;color:#64748b;font-size:10px;margin-top:12px">VEYRONIX · SUPPORT</div>
+    </div>
+  </section>
+  <button class="nx-support-launch" id="nx-support-launch" type="button" aria-label="باز کردن پشتیبانی آنلاین" aria-expanded="false">
+    <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+      <path d="M8 10.5A5.5 5.5 0 0 1 13.5 5h21A5.5 5.5 0 0 1 40 10.5v17a5.5 5.5 0 0 1-5.5 5.5H21l-9 7v-7.5a5.5 5.5 0 0 1-4-5.3v-17Z" fill="white"/>
+      <circle cx="17" cy="19" r="2.3" fill="#2563eb"/><circle cx="24" cy="19" r="2.3" fill="#2563eb"/><circle cx="31" cy="19" r="2.3" fill="#2563eb"/>
+    </svg>
+    <span class="nx-support-dot"></span>
+  </button>
+</div>
+<script>
+(() => {
+  const panel = document.getElementById('nx-support-panel');
+  const launch = document.getElementById('nx-support-launch');
+  const close = document.getElementById('nx-support-close');
+  if (!panel || !launch || !close) return;
+  const setOpen = (open) => {
+    panel.classList.toggle('open', open);
+    panel.setAttribute('aria-hidden', String(!open));
+    launch.setAttribute('aria-expanded', String(open));
+  };
+  launch.addEventListener('click', () => setOpen(!panel.classList.contains('open')));
+  close.addEventListener('click', () => setOpen(false));
+  panel.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') setOpen(false); });
+})();
+</script>
+
+
+<script>
+// ارسال پیام مشتری و ثبت آن برای نمایش در پنل پشتیبانی
+(() => {
+  const form = document.getElementById('nx-support-form');
+  if (!form) return;
+  const nameInput = document.getElementById('nx-support-name');
+  const messageInput = document.getElementById('nx-support-message');
+  const feedback = document.getElementById('nx-support-feedback');
+  const sendButton = document.getElementById('nx-support-send');
+
+  let conversationId = localStorage.getItem('nx_support_conversation_id');
+  if (!conversationId) {
+    conversationId = (window.crypto && crypto.randomUUID)
+      ? crypto.randomUUID()
+      : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => {
+          const r = Math.random() * 16 | 0;
+          return (c === 'x' ? r : (r & 3 | 8)).toString(16);
+        });
+    localStorage.setItem('nx_support_conversation_id', conversationId);
+  }
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const message = messageInput.value.trim();
+    const customerName = nameInput.value.trim();
+    if (!message) {
+      feedback.textContent = 'لطفاً متن پیام را وارد کنید.';
+      return;
+    }
+    sendButton.disabled = true;
+    sendButton.style.opacity = '.65';
+    feedback.textContent = 'در حال ثبت پیام...';
+    try {
+      const { error } = await supabaseClient.from('support_messages').insert({
+        conversation_id: conversationId,
+        sender: 'customer',
+        customer_name: customerName || null,
+        message
+      });
+      if (error) throw error;
+      messageInput.value = '';
+      feedback.textContent = 'پیام شما با موفقیت برای پشتیبانی ارسال شد.';
+    } catch (error) {
+      console.error('Support message insert failed:', error);
+      feedback.textContent = 'پیام ثبت نشد. لطفاً دوباره تلاش کنید.';
+    } finally {
+      sendButton.disabled = false;
+      sendButton.style.opacity = '1';
+    }
+  });
+})();
+</script>
+
+\n<!-- Veyronix Live Site Editor: only active with ?manage=1 -->
+<style>
+  #vx-editor-bar{position:fixed;z-index:99990;left:14px;right:14px;bottom:14px;max-width:760px;margin:auto;background:#08172b;border:1px solid #38bdf8;border-radius:18px;padding:12px 14px;box-shadow:0 12px 45px #0009;color:#eff8ff;display:none;align-items:center;gap:10px;font-family:Vazirmatn, sans-serif}
+  #vx-editor-bar button,#vx-editor-modal button{border:0;border-radius:10px;padding:9px 13px;font:700 12px Vazirmatn,sans-serif;cursor:pointer}
+  #vx-editor-bar .vx-primary,#vx-editor-modal .vx-primary{background:#38bdf8;color:#061426}
+  #vx-editor-bar .vx-muted,#vx-editor-modal .vx-muted{background:#1e293b;color:#e2e8f0}
+  #vx-editor-status{font-size:11px;color:#a5f3fc;flex:1;min-width:80px}
+  body.vx-editing [data-vx-editable]{outline:1px dashed #38bdf8;outline-offset:3px;cursor:pointer}
+  body.vx-editing img[data-vx-image]{outline:2px dashed #a5f3fc;outline-offset:3px;cursor:pointer}
+  #vx-editor-modal{position:fixed;inset:0;z-index:99999;background:#020817d9;display:none;align-items:center;justify-content:center;padding:18px;backdrop-filter:blur(8px);font-family:Vazirmatn,sans-serif}
+  #vx-editor-modal .vx-dialog{width:min(520px,100%);background:#0b1b31;border:1px solid #334e68;border-radius:20px;padding:20px;color:#eff8ff;box-shadow:0 25px 80px #0009}
+  #vx-editor-modal label{display:block;font-size:12px;color:#bae6fd;margin:12px 0 7px}
+  #vx-editor-modal input,#vx-editor-modal textarea{box-sizing:border-box;width:100%;border:1px solid #36516d;background:#061426;color:#fff;border-radius:11px;padding:11px;font:13px Vazirmatn,sans-serif;outline:none}
+  #vx-editor-modal textarea{min-height:110px;resize:vertical;line-height:1.9}
+  #vx-editor-modal .vx-actions{display:flex;gap:8px;justify-content:flex-start;margin-top:15px}
+  #vx-editor-login{display:none;position:fixed;inset:0;z-index:99998;background:#020817eF;align-items:center;justify-content:center;padding:20px;font-family:Vazirmatn,sans-serif}
+  #vx-editor-login .vx-login-card{width:min(390px,100%);background:#0b1b31;border:1px solid #38bdf8;border-radius:20px;padding:24px;color:#eff8ff;text-align:right}
+  #vx-editor-login input{width:100%;box-sizing:border-box;margin:14px 0;background:#061426;border:1px solid #36516d;border-radius:11px;padding:12px;color:white;font:14px Vazirmatn,sans-serif}
+  #vx-editor-login button{width:100%;border:0;border-radius:11px;padding:12px;background:#38bdf8;color:#061426;font:800 13px Vazirmatn,sans-serif}
+  @media(max-width:520px){#vx-editor-bar{flex-wrap:wrap}#vx-editor-status{order:5;flex-basis:100%}}
+</style>
+<div id="vx-editor-login" dir="rtl">
+  <form class="vx-login-card" id="vx-editor-login-form">
+    <div style="font-size:20px;font-weight:900">مدیریت زنده ویرونیکس</div>
+    <p style="font-size:12px;color:#9fb3c8;line-height:1.9">برای فعال‌کردن ویرایش سایت، رمز مدیریت را وارد کن.</p>
+    <input id="vx-editor-password" type="password" autocomplete="current-password" placeholder="رمز مدیریت" required>
+    <button type="submit" id="vx-editor-login-btn">ورود به ویرایشگر</button>
+    <div id="vx-editor-login-status" role="status" style="font-size:11px;color:#fda4af;margin-top:10px"></div>
+  </form>
+</div>
+<div id="vx-editor-bar" dir="rtl">
+  <strong style="font-size:13px">ویرایش زنده</strong>
+  <button class="vx-muted" id="vx-editor-title">تغییر تایتل</button>
+  <span id="vx-editor-status">روی نوشته یا عکس موردنظر بزن.</span>
+  <button class="vx-primary" id="vx-editor-done">پایان ویرایش</button>
+  <button class="vx-muted" id="vx-editor-logout">خروج</button>
+</div>
+<div id="vx-editor-modal" dir="rtl" role="dialog" aria-modal="true" aria-labelledby="vx-editor-modal-title">
+  <div class="vx-dialog">
+    <div id="vx-editor-modal-title" style="font-weight:900;font-size:17px">ویرایش محتوا</div>
+    <label for="vx-editor-value">مقدار جدید</label>
+    <textarea id="vx-editor-value"></textarea>
+    <div id="vx-editor-modal-status" style="font-size:11px;color:#fda4af;margin-top:7px"></div>
+    <div class="vx-actions">
+      <button class="vx-primary" id="vx-editor-save">ذخیره تغییر</button>
+      <button class="vx-muted" id="vx-editor-cancel">انصراف</button>
+    </div>
+  </div>
+</div>
+<script>
+(() => {
+  const API = SUPABASE_URL + '/functions/v1/rapid-function';
+  // Public visitors receive only published text/title/image overrides; write actions remain password protected.
+  (async()=>{
+    try{
+      const response=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json','apikey':SUPABASE_PUBLISHABLE_KEY,'Authorization':'Bearer '+SUPABASE_PUBLISHABLE_KEY},body:JSON.stringify({action:'public_read'})});
+      if(!response.ok)return;const data=await response.json();const content=data.content||{},images=data.images||{};
+      const pathOf=node=>{const parts=[];let n=node;while(n&&n!==document.body){const parent=n.parentNode;if(!parent)break;parts.unshift(Array.prototype.indexOf.call(parent.childNodes,n));n=parent;}return parts.join('.')};
+      const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode(n){const p=n.parentElement;if(!p||!n.nodeValue.trim()||p.closest('script,style,noscript,textarea,input,option'))return NodeFilter.FILTER_REJECT;return NodeFilter.FILTER_ACCEPT;}});const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+      nodes.forEach(n=>{const key=pathOf(n);if(Object.prototype.hasOwnProperty.call(content,key))n.nodeValue=content[key];});
+      if(content.__page_title)document.title=content.__page_title;
+      document.querySelectorAll('img').forEach(img=>{const key=pathOf(img);if(images[key])img.src=images[key];});
+    }catch(error){console.warn('Veyronix published content could not be loaded.',error);}
+  })();
+  if (!new URLSearchParams(location.search).has('manage')) return;
+  const $ = id => document.getElementById(id);
+  const login = $('vx-editor-login'), bar = $('vx-editor-bar'), modal = $('vx-editor-modal');
+  let password = '', current = null, content = {}, imageContent = {};
+  const status = (message, bad=false) => { $('vx-editor-status').textContent=message; $('vx-editor-status').style.color=bad?'#fda4af':'#a5f3fc'; };
+  async function api(action, extra={}) {
+    const response = await fetch(API,{method:'POST',headers:{'Content-Type':'application/json','apikey':SUPABASE_PUBLISHABLE_KEY,'Authorization':'Bearer '+SUPABASE_PUBLISHABLE_KEY},body:JSON.stringify({action,password,...extra})});
+    const result = await response.json().catch(()=>({error:'پاسخ سرور قابل خواندن نیست.'}));
+    if(!response.ok) throw new Error(result.error||'خطای ارتباط با سرور');
+    return result;
+  }
+  function pathOf(node){const parts=[];let n=node;while(n&&n!==document.body){const p=n.parentNode;if(!p)break;parts.unshift(Array.prototype.indexOf.call(p.childNodes,n));n=p;}return parts.join('.');}
+  function nodeAt(path){let n=document.body;for(const part of String(path).split('.')){n=n&&n.childNodes[Number(part)];}return n&&n.nodeType===3?n:null;}
+  function collectTextNodes(){const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode(n){const p=n.parentElement;if(!p||!n.nodeValue.trim())return NodeFilter.FILTER_REJECT;if(p.closest('#vx-editor-bar,#vx-editor-modal,#vx-editor-login,script,style,noscript,textarea,input,option'))return NodeFilter.FILTER_REJECT;return NodeFilter.FILTER_ACCEPT;}});const out=[];while(walker.nextNode())out.push(walker.currentNode);return out;}
+  function applyContent(){
+    collectTextNodes().forEach(n=>{const key=pathOf(n);if(Object.prototype.hasOwnProperty.call(content,key))n.nodeValue=content[key];});
+    document.title=content.__page_title||document.title;
+    document.querySelectorAll('img').forEach(img=>{const key=pathOf(img);if(imageContent[key])img.src=imageContent[key];});
+  }
+  function markEditable(){
+    collectTextNodes().forEach(n=>{const p=n.parentElement;if(p&&!p.closest('#vx-editor-bar,#vx-editor-modal,#vx-editor-login')){p.dataset.vxEditable='1';p.dataset.vxPath=pathOf(n);}});
+    document.querySelectorAll('img').forEach(img=>{if(!img.closest('#vx-editor-bar,#vx-editor-modal,#vx-editor-login')){img.dataset.vxImage='1';img.dataset.vxPath=pathOf(img);}});
+  }
+  function openModal(kind,key,oldValue,title){current={kind,key};$('vx-editor-modal-title').textContent=title;$('vx-editor-value').value=oldValue||'';$('vx-editor-modal-status').textContent='';modal.style.display='flex';$('vx-editor-value').focus();}
+  function openEditor(){document.body.classList.add('vx-editing');bar.style.display='flex';markEditable();status('روی هر نوشته یا عکس بزن تا ویرایش شود.');}
+  function closeEditor(){document.body.classList.remove('vx-editing');bar.style.display='none';}
+  async function load(){const r=await api('read');content=r.content||{};imageContent=r.images||{};applyContent();markEditable();}
+  $('vx-editor-login-form').addEventListener('submit',async e=>{e.preventDefault();const btn=$('vx-editor-login-btn');btn.disabled=true;$('vx-editor-login-status').textContent='در حال بررسی رمز...';password=$('vx-editor-password').value;try{await load();login.style.display='none';openEditor();}catch(err){password='';$('vx-editor-login-status').textContent='ورود ناموفق: '+err.message;}finally{btn.disabled=false;}});
+  document.addEventListener('click',e=>{
+    if(!document.body.classList.contains('vx-editing'))return;
+    const priceBadge=e.target.closest('#services article span.rounded-full');
+    if(priceBadge){
+      const article=priceBadge.closest('article');
+      const heading=article&&article.querySelector('h3');
+      const name=heading?heading.textContent.trim():'';
+      const priceKeys={'حل مشکل حساب تلگرام':'telegram','حل مشکل حساب اینستاگرام':'instagram','طراحی و توسعه سایت اختصاصی':'website','برنامه‌نویسی و کدنویسی سفارشی':'programming'};
+      const serviceKey=priceKeys[name];
+      if(serviceKey){e.preventDefault();e.stopPropagation();openModal('price',serviceKey,priceBadge.textContent.replace(/[^0-9۰-۹]/g,''),'تغییر قیمت '+name+' (تومان)');return;}
+    }
+    const img=e.target.closest('img[data-vx-image]');
+    if(img){e.preventDefault();e.stopPropagation();openModal('image',img.dataset.vxPath,img.src,'تغییر تصویر (آدرس تصویر)');return;}
+    const el=e.target.closest('[data-vx-editable]');
+    if(el){e.preventDefault();e.stopPropagation();const key=el.dataset.vxPath;const n=nodeAt(key);if(n)openModal('text',key,n.nodeValue,'ویرایش نوشته');}
+  },true);
+  $('vx-editor-save').addEventListener('click',async()=>{
+    if(!current)return;const value=$('vx-editor-value').value;const btn=$('vx-editor-save');btn.disabled=true;$('vx-editor-modal-status').textContent='در حال ذخیره...';
+    try{
+      if(current.kind==='title'){
+        if(!value.trim())throw new Error('عنوان سایت نمی‌تواند خالی باشد.');
+        await api('save_text',{path:'__page_title',value});content.__page_title=value;document.title=value;
+      }else if(current.kind==='image'){
+        let u;try{u=new URL(value);}catch{throw new Error('آدرس تصویر معتبر نیست.');}if(!['http:','https:'].includes(u.protocol))throw new Error('فقط آدرس http یا https مجاز است.');
+        await api('save_image',{path:current.key,value:u.href});imageContent[current.key]=u.href;const img=Array.from(document.images).find(x=>x.dataset.vxPath===current.key);if(img)img.src=u.href;
+      }else if(current.kind==='price'){
+        const digits=value.replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[^0-9]/g,'');
+        const amount=Number(digits);if(!Number.isSafeInteger(amount)||amount<0)throw new Error('قیمت را به‌صورت عدد معتبر وارد کن.');
+        await api('update_price',{service_key:current.key,price:amount});
+        modal.style.display='none';status('قیمت ذخیره شد؛ صفحه برای نمایش قیمت جدید تازه‌سازی می‌شود.');location.reload();return;
+      }else{
+        await api('save_text',{path:current.key,value});content[current.key]=value;const n=nodeAt(current.key);if(n)n.nodeValue=value;
+      }
+      modal.style.display='none';status('تغییر با موفقیت ذخیره شد.');markEditable();
+    }catch(err){$('vx-editor-modal-status').textContent=err.message;}
+    finally{btn.disabled=false;}
+  });
+  $('vx-editor-cancel').addEventListener('click',()=>modal.style.display='none');
+  $('vx-editor-title').addEventListener('click',()=>openModal('title','__page_title',document.title,'تغییر عنوان تب سایت'));
+  $('vx-editor-done').addEventListener('click',()=>{closeEditor();history.replaceState(null,'',location.pathname+location.hash);});
+  $('vx-editor-logout').addEventListener('click',()=>{password='';content={};imageContent={};closeEditor();login.style.display='flex';$('vx-editor-password').value='';});
+  modal.addEventListener('click',e=>{if(e.target===modal)modal.style.display='none';});
+  window.addEventListener('keydown',e=>{if(e.key==='Escape')modal.style.display='none';});
+  login.style.display='flex';
+})();
+</script>
+
+</body>
+</html>
