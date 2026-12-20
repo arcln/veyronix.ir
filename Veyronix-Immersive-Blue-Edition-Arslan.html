@@ -1,0 +1,1647 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Veyronix | ویرونیکس</title>
+
+  <!-- فونت فارسی وزیرمتن از گوگل -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- بارگذاری Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    // تنظیمات اختصاصی Tailwind برای رنگ‌ها، انیمیشن‌ها و فونت وزیرمتن
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Vazirmatn', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#071426',
+            midnight: '#10243D',
+            cardbg: '#10243D',
+            neonblue: '#38BDF8',
+            indigoaccent: '#BAE6FD',
+            mintaccent: '#34d399',
+          },
+          animation: {
+            'float-slow': 'floatSlow 6s ease-in-out infinite',
+            'pulse-glow': 'pulseGlow 3.5s ease-in-out infinite',
+          },
+          keyframes: {
+            floatSlow: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-8px)' },
+            },
+            pulseGlow: {
+              '0%, 100%': { opacity: '0.45' },
+              '50%': { opacity: '0.85' },
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* استایل‌های تکمیلی برای ظرافت بصری و حس مدرن */
+    body {
+      font-family: 'Vazirmatn', system-ui, sans-serif;
+      background-color: #071426;
+      color: #EFF8FF;
+      overflow-x: hidden;
+    }
+
+    /* پس‌زمینه نقطه‌ای و هاله‌های نوری ملایم */
+    .cyber-grid {
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.13), transparent 42%),
+        radial-gradient(circle at 85% 20%, rgba(186, 230, 253, 0.14), transparent 45%),
+        radial-gradient(circle at 50% 85%, rgba(56, 189, 248, 0.08), transparent 45%),
+        linear-gradient(to right, rgba(56, 189, 248, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.045) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+    }
+
+    /* افکت شیشه‌ای کارت‌ها */
+    .glass-panel {
+      background: rgba(10, 28, 49, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(56, 189, 248, 0.18);
+    }
+
+    .glass-card-hover {
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.28s ease,
+                  box-shadow 0.28s ease;
+    }
+
+    .glass-card-hover:hover {
+      transform: translateY(-5px);
+      border-color: rgba(56, 189, 248, 0.45);
+      box-shadow: 0 18px 40px -15px rgba(56, 189, 248, 0.22);
+    }
+
+    /* انیمیشن ورود نرم عناصر هنگام اسکرول */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* اسکرول‌بار ظریف در دسکتاپ */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #071426;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #164E63;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #38BDF8;
+    }
+  
+/* Veyronix floating online support */
+.nx-support-wrap{position:fixed;right:22px;bottom:22px;z-index:9999;font-family:'Vazirmatn',system-ui,sans-serif}
+.nx-support-launch{width:68px;height:68px;border:0;border-radius:50%;cursor:pointer;display:grid;place-items:center;
+ background:linear-gradient(145deg,#38BDF8,#2563EB);box-shadow:0 10px 35px rgba(56,189,248,.38),inset 0 1px 0 rgba(255,255,255,.35);
+ transition:transform .25s,box-shadow .25s;position:relative}
+.nx-support-launch:hover{transform:translateY(-4px) scale(1.04);box-shadow:0 14px 42px rgba(56,189,248,.48)}
+.nx-support-launch:after{content:"";position:absolute;inset:-5px;border:1px solid rgba(56,189,248,.35);border-radius:50%;animation:nxSupportPulse 2.4s infinite}
+.nx-support-launch svg{width:38px;height:38px}
+.nx-support-dot{position:absolute;top:3px;left:4px;width:13px;height:13px;background:#34d399;border:2px solid #07101f;border-radius:50%}
+.nx-support-panel{position:absolute;right:0;bottom:84px;width:min(340px,calc(100vw - 32px));overflow:hidden;border:1px solid rgba(56,189,248,.25);
+ border-radius:22px;background:#10243D;box-shadow:0 22px 70px rgba(0,0,0,.48);opacity:0;visibility:hidden;transform:translateY(12px) scale(.97);
+ transform-origin:bottom right;transition:all .22s ease}
+.nx-support-panel.open{opacity:1;visibility:visible;transform:translateY(0) scale(1)}
+.nx-support-head{padding:18px;background:linear-gradient(120deg,rgba(56,189,248,.2),rgba(2,132,199,.22));display:flex;align-items:center;gap:12px}
+.nx-support-avatar{width:48px;height:48px;flex:none;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#38BDF8,#2563EB);border:2px solid rgba(255,255,255,.22)}
+.nx-support-avatar svg{width:35px;height:35px}
+.nx-support-body{padding:18px}
+.nx-support-msg{background:#1b1030;border:1px solid rgba(56,189,248,.16);border-radius:16px 16px 4px 16px;padding:12px 14px;color:#e2e8f0;font-size:13px;line-height:1.9}
+.nx-support-action{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:11px 14px;border-radius:12px;font-size:13px;font-weight:700;text-decoration:none;transition:.2s}
+.nx-support-action.primary{background:linear-gradient(90deg,#0284C7,#1D4ED8);color:white}
+.nx-support-action.secondary{margin-top:9px;background:#1b1030;border:1px solid rgba(56,189,248,.18);color:#cbd5e1}
+.nx-support-close{margin-right:auto;background:rgba(255,255,255,.08);border:0;color:#e2e8f0;border-radius:9px;width:30px;height:30px;cursor:pointer;font-size:19px}
+@keyframes nxSupportPulse{0%{transform:scale(.96);opacity:.7}70%{transform:scale(1.12);opacity:0}100%{transform:scale(1.12);opacity:0}}
+@media(max-width:640px){.nx-support-wrap{right:15px;bottom:16px}.nx-support-launch{width:62px;height:62px}}
+
+
+
+    /* Veyronix visual refresh v2 — appearance only; layout, content and integrations stay intact */
+    :root{color-scheme:dark;--vx-bg:#070b18;--vx-panel:rgba(15,25,48,.82);--vx-line:rgba(112,190,255,.22);--vx-blue:#55b9ff;--vx-cyan:#9be7ff;--vx-text:#eef7ff}
+    html{scroll-behavior:smooth;scroll-padding-top:90px}
+    body{background-color:var(--vx-bg)!important;color:var(--vx-text)!important;
+      background-image:radial-gradient(ellipse at 12% 8%,rgba(28,111,190,.34),transparent 36%),radial-gradient(ellipse at 88% 26%,rgba(28,190,220,.13),transparent 34%),linear-gradient(145deg,#070b18 0%,#0a1428 52%,#070b18 100%)!important}
+    .cyber-grid{background-image:linear-gradient(rgba(103,180,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(103,180,255,.035) 1px,transparent 1px),radial-gradient(circle at 50% 0%,rgba(52,151,232,.12),transparent 55%)!important;background-size:42px 42px,42px 42px,100% 100%!important}
+    header.sticky{background:rgba(7,13,28,.88)!important;border-color:rgba(100,185,255,.22)!important;box-shadow:0 12px 35px rgba(0,0,0,.24)}
+    header a,nav a{transition:color .2s ease,text-shadow .2s ease}
+    nav a:hover,header a:hover{color:#8edbff!important;text-shadow:0 0 18px rgba(85,185,255,.45)}
+    .glass-panel,.glass-card-hover,[class*="rounded-2xl"][class*="border"],[class*="rounded-3xl"][class*="border"]{background:linear-gradient(145deg,rgba(18,34,61,.9),rgba(10,19,38,.88))!important;border-color:var(--vx-line)!important;box-shadow:0 16px 42px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.035)}
+    .glass-card-hover:hover,[class*="rounded-2xl"][class*="border"]:hover,[class*="rounded-3xl"][class*="border"]:hover{border-color:rgba(85,185,255,.55)!important;box-shadow:0 20px 50px rgba(25,133,220,.16)!important;transform:translateY(-4px)}
+    h1,h2,h3{letter-spacing:-.025em}
+    h1{ text-shadow:0 0 34px rgba(85,185,255,.17)}
+    section{scroll-margin-top:88px}
+    button,[role="button"],a[class*="bg-sky"],a[class*="bg-blue"],button[class*="bg-sky"],button[class*="bg-blue"]{transition:transform .22s ease,filter .22s ease,box-shadow .22s ease}
+    button:hover,[role="button"]:hover{filter:brightness(1.12)}
+    .bg-sky-600,.bg-blue-600,.bg-sky-500,.bg-blue-500{background-image:linear-gradient(115deg,#168bdc,#2766d8)!important;background-color:#168bdc!important;box-shadow:0 8px 26px rgba(30,139,220,.25)}
+    .text-sky-300,.text-blue-300,.text-sky-400,.text-blue-400{color:#8edbff!important}
+    .border-sky-500,.border-blue-500{border-color:rgba(85,185,255,.48)!important}
+    input,textarea,select{background:rgba(5,14,30,.8)!important;border-color:rgba(112,190,255,.25)!important;color:#eef7ff!important}
+    input:focus,textarea:focus,select:focus{outline:none!important;border-color:#55b9ff!important;box-shadow:0 0 0 3px rgba(85,185,255,.13)!important}
+    ::selection{background:rgba(55,161,235,.35);color:white}
+    ::-webkit-scrollbar-thumb{background:linear-gradient(#55b9ff,#236bc4)!important}
+    .nx-support-launch{background:linear-gradient(145deg,#55b9ff,#236bc4)!important;box-shadow:0 10px 35px rgba(55,161,235,.38),inset 0 1px 0 rgba(255,255,255,.35)!important}
+    .nx-support-launch:after{border-color:rgba(85,185,255,.42)!important}
+    .nx-support-panel{background:#0d1a31!important;border-color:rgba(85,185,255,.28)!important}
+    .nx-support-head{background:linear-gradient(120deg,rgba(32,132,205,.28),rgba(23,86,157,.2))!important}
+    .nx-support-avatar{background:linear-gradient(145deg,#55b9ff,#236bc4)!important}
+    .nx-support-msg,.nx-support-action.secondary{background:#122440!important;border-color:rgba(85,185,255,.2)!important}
+    .nx-support-action.primary{background:linear-gradient(90deg,#168bdc,#2766d8)!important}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+  </style>
+
+<style id="veyronix-blue-ice-final">
+:root{color-scheme:dark}
+body{background:#071426!important;color:#eff8ff!important}
+.cyber-grid{background-image:radial-gradient(circle at 12% 10%,rgba(56,189,248,.22),transparent 38%),radial-gradient(circle at 88% 18%,rgba(37,99,235,.2),transparent 40%),linear-gradient(rgba(125,211,252,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(125,211,252,.035) 1px,transparent 1px)!important;background-size:auto,auto,38px 38px,38px 38px!important}
+.glass-panel,.glass-card-hover,.faq-item{background:linear-gradient(145deg,rgba(15,38,66,.96),rgba(7,22,42,.96))!important;border-color:rgba(125,211,252,.28)!important}
+header.sticky{background:rgba(5,17,34,.94)!important;border-color:rgba(125,211,252,.25)!important}
+button[class*="bg-"],a[class*="bg-"]{--tw-shadow-color:rgba(56,189,248,.28)}
+.nx-support-launch{background:linear-gradient(135deg,#38bdf8,#2563eb)!important}
+.nx-support-panel{background:#0b1d34!important;border-color:rgba(125,211,252,.4)!important}
+.nx-support-head{background:linear-gradient(120deg,rgba(56,189,248,.28),rgba(37,99,235,.24))!important}
+.nx-support-avatar{background:linear-gradient(135deg,#38bdf8,#2563eb)!important}
+</style>
+
+<style id="veyronix-blue-luxe-layout">
+:root{--vx-ink:#050b16;--vx-deep:#081426;--vx-panel:#0d1d34;--vx-blue:#4aaeff;--vx-bright:#82d2ff;--vx-muted:#9aabc0;--vx-border:rgba(116,181,239,.16)}
+html{scroll-behavior:smooth;scroll-padding-top:95px}body{background:#050b16!important;color:#edf6ff!important;background-image:radial-gradient(ellipse at 80% 0%,rgba(16,87,157,.20),transparent 36%),radial-gradient(ellipse at 8% 45%,rgba(17,68,124,.12),transparent 34%)!important}header.sticky{background:rgba(5,11,22,.88)!important;border-bottom:1px solid rgba(112,181,241,.15)!important;backdrop-filter:blur(22px)!important}header .max-w-7xl{min-height:76px}header a,nav a{letter-spacing:-.01em}
+.vx-hero{padding:76px 0 30px;min-height:650px;border-bottom:1px solid rgba(110,174,238,.12);background:radial-gradient(ellipse at 74% 44%,rgba(20,103,183,.19),transparent 36%),linear-gradient(120deg,rgba(8,23,43,.4),rgba(4,10,20,.12))}.vx-hero-grid{display:grid;grid-template-columns:1.04fr .96fr;align-items:center;gap:56px;min-height:520px}.vx-hero-copy{position:relative;z-index:2}.vx-eyebrow{display:flex;align-items:center;gap:10px;color:#8dcfff;font-size:11px;font-weight:800;letter-spacing:.08em;margin-bottom:26px}.vx-live-dot,.vx-card-status i{width:7px;height:7px;border-radius:50%;background:#56c5ff;box-shadow:0 0 14px #4aaeff}.vx-eyebrow-line{height:1px;width:35px;background:rgba(92,176,247,.35)}.vx-hero h1{font-size:clamp(2.5rem,5vw,4.7rem)!important;line-height:1.35!important;font-weight:900;letter-spacing:-.055em!important;text-shadow:none!important;margin:0}.vx-hero h1 span{color:transparent;background:linear-gradient(95deg,#4baaff,#a7e4ff 58%,#4a8dff);background-clip:text;-webkit-background-clip:text}.vx-hero-copy>p{max-width:570px;margin-top:22px;color:#aabbd0;font-size:15px;line-height:2.2}.vx-hero-actions{display:flex;align-items:center;gap:13px;margin-top:32px}.vx-primary-btn,.vx-ghost-btn{display:inline-flex;align-items:center;justify-content:center;gap:24px;padding:14px 21px;border-radius:13px;font-family:inherit;font-size:13px;font-weight:800;cursor:pointer;transition:.25s}.vx-primary-btn{border:1px solid rgba(135,207,255,.55);color:#03101e;background:linear-gradient(110deg,#8bd7ff,#398eea);box-shadow:0 12px 35px rgba(37,133,220,.2)}.vx-primary-btn span{font-size:18px}.vx-primary-btn:hover{transform:translateY(-3px);box-shadow:0 16px 38px rgba(37,133,220,.32)}.vx-ghost-btn{color:#d8eaff;border:1px solid rgba(136,190,239,.22);background:rgba(13,30,53,.55)}.vx-ghost-btn:hover{border-color:#5bb7ff;color:#8bd5ff}.vx-trust-row{display:flex;align-items:center;gap:18px;margin-top:44px;color:#8296ad;font-size:11px}.vx-trust-row b{color:#64bdff;margin-left:5px}.vx-trust-row i{width:3px;height:3px;border-radius:50%;background:#3979ad}.vx-hero-art{position:relative;min-height:440px;display:grid;place-items:center;isolation:isolate}.vx-hero-orb{position:absolute;border-radius:50%;filter:blur(1px);pointer-events:none}.vx-orb-one{width:350px;height:350px;right:13%;top:6%;background:radial-gradient(circle,rgba(25,126,218,.16),transparent 68%)}.vx-orb-two{width:210px;height:210px;left:2%;bottom:0;background:radial-gradient(circle,rgba(52,151,240,.12),transparent 70%)}.vx-art-ring{position:absolute;border:1px solid rgba(89,174,245,.14);border-radius:50%;transform:rotate(-25deg)}.ring-a{width:390px;height:300px}.ring-b{width:310px;height:390px;transform:rotate(35deg);border-color:rgba(89,174,245,.09)}.vx-brand-card{position:relative;width:min(100%,390px);height:300px;padding:23px 25px;border:1px solid rgba(117,190,250,.32);border-radius:25px;overflow:hidden;background:linear-gradient(145deg,rgba(16,43,73,.96),rgba(5,15,30,.98) 72%);box-shadow:0 35px 90px rgba(0,0,0,.42),inset 0 1px rgba(255,255,255,.08);transform:rotate(-5deg);z-index:1}.vx-brand-card:before{content:"";position:absolute;width:250px;height:250px;right:65px;top:15px;border-radius:50%;background:rgba(44,149,239,.15);filter:blur(45px)}.vx-brand-card-top,.vx-brand-card-bottom{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between}.vx-brand-card-top{font:700 9px Arial,sans-serif;letter-spacing:.17em;color:#83bce8}.vx-card-status{display:flex;align-items:center;gap:7px;font-size:8px;color:#a7d8fb}.vx-card-status i{width:5px;height:5px}.vx-monogram{position:relative;z-index:2;font:900 170px/1 Arial,sans-serif;letter-spacing:-.12em;color:#d9efff;text-shadow:0 12px 50px rgba(62,164,255,.25);margin:18px 0 5px}.vx-monogram span{color:#4aaeff}.vx-brand-card-bottom{align-items:end;border-top:1px solid rgba(134,192,241,.16);padding-top:15px}.vx-brand-card-bottom small{display:block;color:#6998bf;font:700 8px Arial,sans-serif;letter-spacing:.16em}.vx-brand-card-bottom strong{display:block;color:#dceeff;font-size:12px;margin-top:5px}.vx-arrow-mark{color:#6fc2ff;font-size:27px}.vx-card-grid{position:absolute;inset:0;opacity:.22;background-image:linear-gradient(rgba(111,183,243,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(111,183,243,.12) 1px,transparent 1px);background-size:27px 27px;mask-image:linear-gradient(135deg,black,transparent 70%)}.vx-float-chip{position:absolute;z-index:3;display:flex;align-items:center;gap:11px;padding:12px 16px;border:1px solid rgba(118,192,250,.24);border-radius:14px;background:rgba(8,24,44,.92);box-shadow:0 16px 45px rgba(0,0,0,.3);backdrop-filter:blur(12px)}.vx-float-chip b{display:block;color:#e3f3ff;font-size:11px}.vx-float-chip small{display:block;color:#7898b7;font-size:9px;margin-top:3px}.vx-chip-icon{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:rgba(49,151,233,.16);color:#70c4ff;font-size:19px}.chip-top{top:45px;right:-5px}.chip-bottom{bottom:42px;left:-4px}.vx-art-caption{position:absolute;bottom:-4px;color:#52799c;font:700 8px Arial,sans-serif;letter-spacing:.2em}.vx-hero-bottom{display:flex;align-items:center;justify-content:space-between;border-top:1px solid rgba(114,174,230,.12);padding-top:20px;margin-top:25px;color:#71869f;font-size:11px}.vx-hero-bottom a{color:#8acfff;font-weight:800}.vx-hero-bottom a span{margin-right:8px}
+/* New editorial section rhythm and card composition */
+main>section:not(.vx-hero){position:relative;padding-top:100px!important;padding-bottom:100px!important;border-top:0!important}main>section:not(.vx-hero):before{content:"";position:absolute;top:0;left:max(4%,calc((100% - 1180px)/2));right:max(4%,calc((100% - 1180px)/2));height:1px;background:linear-gradient(90deg,transparent,rgba(92,165,230,.22),transparent)}main>section:not(.vx-hero)>div{max-width:1180px!important}main>section:not(.vx-hero) h2{font-size:clamp(1.7rem,3vw,2.55rem)!important;line-height:1.55!important;letter-spacing:-.04em!important;max-width:760px}main>section:not(.vx-hero) .max-w-2xl.mb-12{max-width:720px!important;margin-bottom:45px!important}main>section:not(.vx-hero) .max-w-2xl.mb-12>span{border-radius:5px!important;border:0!important;border-right:3px solid #4aaeff!important;background:rgba(48,143,218,.09)!important;padding:6px 12px!important;letter-spacing:.01em}#services>div>div.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px!important}#services article,#showcase>div>div.grid>div{position:relative;border-radius:19px!important;padding:27px!important;background:linear-gradient(145deg,rgba(14,32,55,.94),rgba(7,17,32,.96))!important;border:1px solid rgba(113,177,235,.16)!important;box-shadow:0 18px 45px rgba(0,0,0,.16)!important;overflow:hidden}#services article:before,#showcase>div>div.grid>div:before{content:"";position:absolute;right:0;top:0;width:3px;height:0;background:linear-gradient(#8bd8ff,#2678d4);transition:height .3s}#services article:hover:before,#showcase>div>div.grid>div:hover:before{height:100%}#services article:hover,#showcase>div>div.grid>div:hover{transform:translateY(-5px);border-color:rgba(91,176,245,.38)!important;box-shadow:0 22px 50px rgba(0,0,0,.28)!important}#showcase>div>div.grid{gap:18px!important}#quick-order>div>div{border-radius:25px!important}#workflow>div>div.grid{gap:15px!important}#workflow>div>div.grid>*{border-radius:17px!important;background:linear-gradient(145deg,rgba(13,32,56,.95),rgba(6,16,30,.95))!important;border:1px solid var(--vx-border)!important}#faq details,#faq [class*=rounded-2xl]{border-radius:15px!important}footer{background:linear-gradient(180deg,#09182b,#050b16)!important;border-color:rgba(111,178,239,.16)!important}footer .rounded-lg{border-radius:10px!important}
+.glass-panel{background:linear-gradient(145deg,rgba(15,35,60,.94),rgba(7,17,32,.97))!important;border-color:rgba(112,181,239,.18)!important}.nx-support-panel{background:#0b1b31!important;border-color:rgba(91,176,245,.28)!important}.nx-support-msg,.nx-support-action.secondary{background:#102641!important}.nx-support-launch{background:linear-gradient(145deg,#76ceff,#2379d1)!important}
+@media(max-width:900px){.vx-hero{padding-top:52px}.vx-hero-grid{grid-template-columns:1fr;gap:22px}.vx-hero-copy{text-align:center}.vx-eyebrow,.vx-hero-actions,.vx-trust-row{justify-content:center}.vx-hero-copy>p{margin-left:auto;margin-right:auto}.vx-hero-art{min-height:390px}.vx-hero-bottom{margin-top:5px}main>section:not(.vx-hero){padding-top:76px!important;padding-bottom:76px!important}}
+@media(max-width:640px){.vx-hero{padding-top:42px;padding-bottom:22px}.vx-hero h1{font-size:2.55rem!important;line-height:1.45!important}.vx-hero-copy>p{font-size:13px;line-height:2.15}.vx-hero-actions{flex-direction:column;align-items:stretch}.vx-primary-btn,.vx-ghost-btn{width:100%;padding:13px 18px}.vx-trust-row{gap:8px;flex-wrap:wrap;margin-top:28px;font-size:9px}.vx-hero-art{min-height:320px}.vx-brand-card{height:245px;width:86%;padding:18px;transform:rotate(-3deg)}.vx-monogram{font-size:130px;margin:12px 0 0}.vx-float-chip{padding:9px 11px}.vx-float-chip b{font-size:9px}.vx-float-chip small{font-size:8px}.chip-top{top:15px;right:-2px}.chip-bottom{bottom:20px;left:-2px}.vx-art-ring.ring-a{width:290px;height:240px}.vx-art-ring.ring-b{width:240px;height:300px}.vx-art-caption{font-size:6px;bottom:-2px}.vx-hero-bottom{font-size:9px;gap:12px}main>section:not(.vx-hero){padding-top:65px!important;padding-bottom:65px!important}#services>div>div.grid{grid-template-columns:1fr}#services article,#showcase>div>div.grid>div{padding:21px!important}main>section:not(.vx-hero) .max-w-2xl.mb-12{margin-bottom:30px!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+
+<style id="veyronix-blue-luxe-complete-upgrade">
+/* Veyronix Blue Luxe — complete visual polish, preserving existing content and integrations */
+:root{--vx-bg:#040a14;--vx-surface:#0a1a2e;--vx-surface2:#0d2340;--vx-line:rgba(111,185,255,.2);--vx-blue:#45aaff;--vx-ice:#b9e6ff;--vx-text:#eef7ff;--vx-muted:#91a9c2}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:105px}body{overflow-x:hidden;background-color:var(--vx-bg)!important;background-image:radial-gradient(ellipse at 50% -18%,rgba(23,105,183,.27),transparent 42%),radial-gradient(ellipse at 100% 52%,rgba(13,74,139,.12),transparent 32%),radial-gradient(ellipse at 0% 82%,rgba(15,77,137,.10),transparent 30%)!important;color:var(--vx-text)!important}
+/* 1 — premium navigation */
+header.sticky{background:rgba(3,10,20,.82)!important;border-bottom:1px solid rgba(105,183,247,.18)!important;box-shadow:0 12px 35px rgba(0,0,0,.18);backdrop-filter:blur(24px) saturate(150%)!important}header.sticky>div{min-height:78px}header.sticky a:focus-visible,header.sticky button:focus-visible{outline:2px solid #65bdff;outline-offset:4px}header.sticky nav a{position:relative;padding:9px 0;transition:color .25s}header.sticky nav a:after{content:"";position:absolute;bottom:0;right:0;width:0;height:2px;border-radius:4px;background:linear-gradient(90deg,#2c83dc,#9addff);transition:width .25s}header.sticky nav a:hover:after{width:100%}header.sticky .group>div:first-child{box-shadow:0 0 25px rgba(53,155,240,.12),inset 0 1px rgba(255,255,255,.12)}#mobile-menu{background:rgba(4,14,28,.98)!important;box-shadow:0 18px 30px rgba(0,0,0,.24)}
+/* 2 — cinematic hero and layered blue light */
+.vx-hero{position:relative;isolation:isolate;min-height:680px;padding:82px 0 35px!important;border-bottom:1px solid rgba(100,176,240,.15);background:radial-gradient(ellipse at 72% 45%,rgba(24,115,202,.17),transparent 38%),linear-gradient(135deg,rgba(8,24,44,.5),rgba(3,9,18,.1))!important}.vx-hero:before{content:"";position:absolute;z-index:-1;inset:0;opacity:.24;pointer-events:none;background-image:linear-gradient(rgba(107,177,238,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(107,177,238,.055) 1px,transparent 1px);background-size:54px 54px;mask-image:linear-gradient(to bottom,black,transparent 88%)}.vx-hero:after{content:"";position:absolute;z-index:-1;width:440px;height:440px;left:-230px;top:80px;border-radius:50%;background:rgba(28,111,194,.13);filter:blur(95px);pointer-events:none}.vx-hero-grid{min-height:540px;gap:clamp(35px,6vw,90px)}.vx-eyebrow{letter-spacing:.13em}.vx-live-dot{animation:vxPulse 2.2s ease-in-out infinite}.vx-hero h1{font-size:clamp(2.7rem,5.5vw,5.1rem)!important;line-height:1.32!important;letter-spacing:-.065em!important}.vx-hero h1 span{background-image:linear-gradient(100deg,#4caaff 5%,#d0efff 48%,#579eff 92%);filter:drop-shadow(0 8px 25px rgba(49,151,240,.16))}.vx-hero-copy>p{font-size:clamp(14px,1.15vw,16px);max-width:590px;color:#a8bdd3}.vx-primary-btn{background:linear-gradient(115deg,#b6e8ff 0%,#58b8ff 45%,#287de0 100%);box-shadow:0 13px 35px rgba(31,130,220,.25),inset 0 1px rgba(255,255,255,.55);border:1px solid rgba(191,232,255,.5)}.vx-ghost-btn{background:rgba(11,30,53,.62);border-color:rgba(131,194,246,.25)}.vx-hero-art{min-height:470px}.vx-brand-card{width:min(100%,410px);height:315px;border-radius:28px;background:linear-gradient(145deg,rgba(17,53,88,.97),rgba(4,14,29,.98) 72%);box-shadow:0 42px 100px rgba(0,0,0,.5),0 0 55px rgba(31,131,219,.1),inset 0 1px rgba(255,255,255,.12);animation:vxCardFloat 7s ease-in-out infinite}.vx-brand-card:after{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:linear-gradient(135deg,rgba(174,224,255,.48),transparent 38%,rgba(48,143,232,.28));mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;pointer-events:none}.vx-monogram{font-size:180px;color:#eff9ff;text-shadow:0 0 40px rgba(87,178,255,.22)}.vx-float-chip{border-color:rgba(119,193,250,.32);box-shadow:0 20px 55px rgba(0,0,0,.38),inset 0 1px rgba(255,255,255,.06)}.vx-chip-icon{box-shadow:inset 0 1px rgba(255,255,255,.1),0 0 20px rgba(54,151,228,.1)}.vx-hero-bottom{padding-top:23px}.vx-art-caption{letter-spacing:.24em}
+/* 3 — editorial sections, refined typography and service cards */
+main>section:not(.vx-hero){position:relative;padding-top:104px!important;padding-bottom:104px!important;border:0!important}main>section:not(.vx-hero):before{content:"";position:absolute;top:0;left:max(5%,calc((100% - 1220px)/2));right:max(5%,calc((100% - 1220px)/2));height:1px;background:linear-gradient(90deg,transparent,rgba(92,170,237,.25),transparent)}main>section:not(.vx-hero)>div{max-width:1220px!important}main>section:not(.vx-hero) h2{font-size:clamp(1.8rem,3.2vw,2.7rem)!important;line-height:1.5!important;letter-spacing:-.045em!important}main>section:not(.vx-hero) .max-w-2xl.mb-12>span,main>section:not(.vx-hero) .max-w-2xl.mb-10>span,main>section:not(.vx-hero) .text-center>span{border-radius:7px!important;border:1px solid rgba(84,166,235,.2)!important;border-right:3px solid #55b4ff!important;background:linear-gradient(100deg,rgba(33,112,181,.06),rgba(49,147,224,.13))!important;padding:7px 13px!important;color:#9bd8ff!important}#services>div>div.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px!important}#services article,#showcase>div>div.grid>div{position:relative;isolation:isolate;border-radius:22px!important;padding:clamp(22px,2.5vw,31px)!important;background:linear-gradient(145deg,rgba(14,37,64,.96),rgba(6,17,32,.98))!important;border:1px solid rgba(115,183,239,.17)!important;box-shadow:0 20px 55px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.035)!important;transition:transform .35s,border-color .35s,box-shadow .35s!important}#services article:before,#showcase>div>div.grid>div:before{content:"";position:absolute;z-index:-1;inset:0;opacity:0;background:radial-gradient(circle at 90% 0%,rgba(48,151,232,.16),transparent 48%);transition:opacity .35s}#services article:after{content:"";position:absolute;top:0;right:25px;width:42px;height:2px;background:linear-gradient(90deg,transparent,#75caff,transparent);opacity:.7}#services article:hover,#showcase>div>div.grid>div:hover{transform:translateY(-7px);border-color:rgba(99,187,255,.42)!important;box-shadow:0 28px 65px rgba(0,0,0,.32),0 0 30px rgba(29,117,192,.08)!important}#services article:hover:before,#showcase>div>div.grid>div:hover:before{opacity:1}#services article h3,#showcase h3{letter-spacing:-.025em}#services article svg,#services article .icon{filter:drop-shadow(0 5px 13px rgba(57,158,236,.18))}#showcase>div>div.grid{gap:20px!important}#showcase>div>div.grid>div{min-height:245px}#showcase>div>div.grid>div img{border-radius:14px}#quick-order>div>div{border-radius:26px!important;border-color:rgba(113,184,241,.22)!important;box-shadow:0 26px 75px rgba(0,0,0,.22)}#quick-order input,#quick-order select,#quick-order textarea{background:rgba(3,13,26,.72)!important;border-color:rgba(120,176,225,.2)!important;border-radius:12px!important}#quick-order input:focus,#quick-order select:focus,#quick-order textarea:focus{border-color:#55b5ff!important;box-shadow:0 0 0 3px rgba(60,158,232,.12)!important}#workflow>div>div.grid{gap:16px!important}#workflow>div>div.grid>*{border-radius:20px!important;background:linear-gradient(145deg,rgba(14,37,64,.96),rgba(5,16,30,.98))!important;border:1px solid rgba(111,182,239,.17)!important;box-shadow:0 16px 40px rgba(0,0,0,.16)}#faq details,#faq [class*=rounded-2xl]{border-radius:17px!important;border-color:rgba(112,180,236,.18)!important;background:linear-gradient(145deg,rgba(12,31,54,.9),rgba(5,15,28,.94))!important}#faq summary{transition:color .2s}#faq summary:hover{color:#8ed2ff}footer{position:relative;background:linear-gradient(180deg,#091b31,#040a14 80%)!important;border-color:rgba(105,177,236,.17)!important}footer:before{content:"";display:block;height:1px;position:absolute;top:0;left:8%;right:8%;background:linear-gradient(90deg,transparent,rgba(83,166,235,.35),transparent)}
+/* 4 — premium surface details and consistent interactive states */
+.glass-panel,.glass-card-hover,.faq-item{background:linear-gradient(145deg,rgba(14,36,61,.96),rgba(6,17,32,.98))!important;border-color:rgba(112,181,239,.2)!important}.nx-support-panel{background:linear-gradient(145deg,#0d2541,#061426)!important;border-color:rgba(91,176,245,.34)!important;box-shadow:0 25px 80px rgba(0,0,0,.48)!important}.nx-support-head{background:linear-gradient(120deg,rgba(56,160,235,.28),rgba(24,83,151,.28))!important}.nx-support-launch{background:linear-gradient(135deg,#83d4ff,#267fdb)!important;box-shadow:0 12px 35px rgba(30,132,218,.35)!important}button,a,[role=button]{-webkit-tap-highlight-color:transparent}button:focus-visible,a:focus-visible{outline:2px solid #70c5ff;outline-offset:3px}button:disabled{cursor:not-allowed}
+/* 5 — lightweight motion, never required for content */
+@keyframes vxPulse{0%,100%{box-shadow:0 0 0 0 rgba(86,197,255,.3),0 0 14px #4aaeff}50%{box-shadow:0 0 0 7px rgba(86,197,255,0),0 0 20px #4aaeff}}@keyframes vxCardFloat{0%,100%{translate:0 0;rotate:-1deg}50%{translate:0 -9px;rotate:1deg}}.reveal-item{will-change:opacity,transform}.reveal-item.is-visible{will-change:auto}
+/* 6 — responsive layout tuned for phones and tablets */
+@media(min-width:1200px){#services>div>div.grid{grid-template-columns:repeat(2,minmax(0,1fr))}#showcase>div>div.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:900px){.vx-hero{min-height:0;padding:62px 0 28px!important}.vx-hero-grid{grid-template-columns:1fr;gap:18px;min-height:0}.vx-hero-copy{text-align:center}.vx-eyebrow,.vx-hero-actions,.vx-trust-row{justify-content:center}.vx-hero-copy>p{margin-left:auto;margin-right:auto}.vx-hero-art{min-height:400px}.vx-hero-bottom{margin-top:12px}main>section:not(.vx-hero){padding-top:78px!important;padding-bottom:78px!important}}
+@media(max-width:640px){header.sticky>div{min-height:66px}.vx-hero{padding:42px 0 23px!important}.vx-hero h1{font-size:clamp(2.35rem,10vw,3.1rem)!important;line-height:1.48!important}.vx-hero-copy>p{font-size:13px;line-height:2.15}.vx-eyebrow{font-size:9px;letter-spacing:.07em;margin-bottom:18px}.vx-hero-actions{flex-direction:column;align-items:stretch;gap:10px;margin-top:24px}.vx-primary-btn,.vx-ghost-btn{width:100%;padding:14px 18px}.vx-trust-row{gap:9px;flex-wrap:wrap;margin-top:25px;font-size:9px}.vx-hero-art{min-height:320px;margin-top:2px}.vx-brand-card{height:238px;width:84%;padding:17px 19px;transform:rotate(-2deg)}.vx-monogram{font-size:128px;margin:12px 0 0}.vx-float-chip{padding:9px 11px}.vx-float-chip b{font-size:9px}.vx-float-chip small{font-size:8px}.chip-top{top:12px;right:0}.chip-bottom{bottom:16px;left:0}.vx-art-ring.ring-a{width:285px;height:230px}.vx-art-ring.ring-b{width:230px;height:285px}.vx-art-caption{font-size:6px;bottom:-1px;letter-spacing:.14em}.vx-hero-bottom{font-size:9px;gap:10px;line-height:1.9}main>section:not(.vx-hero){padding-top:64px!important;padding-bottom:64px!important}main>section:not(.vx-hero) h2{font-size:1.65rem!important}main>section:not(.vx-hero) .max-w-2xl.mb-12,main>section:not(.vx-hero) .max-w-2xl.mb-10{margin-bottom:28px!important}#services>div>div.grid,#showcase>div>div.grid{grid-template-columns:1fr;gap:14px!important}#services article,#showcase>div>div.grid>div{padding:21px!important;border-radius:18px!important}#showcase>div>div.grid>div{min-height:0}#quick-order>div>div{border-radius:20px!important}#workflow>div>div.grid{grid-template-columns:1fr!important}footer{padding-bottom:90px!important}}
+@media(min-width:641px) and (max-width:900px){#showcase>div>div.grid{grid-template-columns:repeat(2,minmax(0,1fr))}#services>div>div.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+</style>
+
+
+<style id="veyronix-immersive-rebuild">
+:root{--vx-bg:#030914;--vx-panel:#08172b;--vx-blue:#168cff;--vx-cyan:#54d7ff;--vx-line:rgba(110,190,255,.16);--vx-muted:#9aadc5}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--vx-bg)!important;color:#eef7ff;overflow-x:hidden;font-family:'Vazirmatn',sans-serif}
+body:before{content:"";position:fixed;inset:0;z-index:-3;pointer-events:none;background:radial-gradient(ellipse at 75% 8%,rgba(0,116,255,.18),transparent 34%),radial-gradient(ellipse at 10% 42%,rgba(0,69,150,.13),transparent 35%),linear-gradient(180deg,#030914,#061326 52%,#030914)}
+body:after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;opacity:.22;background-image:linear-gradient(rgba(99,177,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(99,177,255,.045) 1px,transparent 1px);background-size:54px 54px;mask-image:linear-gradient(to bottom,black,transparent 80%)}
+.vx-topbar{position:sticky;top:0;z-index:60;border-bottom:1px solid rgba(112,186,255,.12);background:rgba(3,9,20,.78);backdrop-filter:blur(22px)}
+.vx-nav-inner{max-width:1240px;margin:auto;padding:13px 25px;display:flex;align-items:center;justify-content:space-between;gap:22px}
+.vx-logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff}
+.vx-logo-mark{width:43px;height:43px;border-radius:15px;display:grid;place-items:center;font-size:23px;font-weight:900;color:#fff;background:linear-gradient(145deg,#168cff,#06366d);box-shadow:0 0 34px #087eff44;border:1px solid #6ccaff66}
+.vx-logo-name{font-weight:900;letter-spacing:.5px;font-size:16px}.vx-logo-name small{display:block;color:#7e9ab8;font-size:9px;letter-spacing:2.4px;font-weight:600}
+.vx-nav-links{display:flex;align-items:center;gap:30px}.vx-nav-links a,.vx-mobile-links a{color:#a8bbd2;text-decoration:none;font-size:13px;transition:.3s}.vx-nav-links a:hover,.vx-mobile-links a:hover{color:#55caff}
+.vx-nav-cta{border:1px solid #4bbdff55;border-radius:13px;padding:11px 18px;background:linear-gradient(115deg,#0877e9,#0752ad);box-shadow:0 8px 30px #087eff30;color:white;font:700 12px inherit;cursor:pointer}
+.vx-menu-toggle{display:none;background:#0b1c32;border:1px solid var(--vx-line);color:#fff;border-radius:12px;width:42px;height:42px;font-size:20px}
+.vx-mobile-links{display:none;padding:10px 22px 18px;border-top:1px solid var(--vx-line);gap:17px;flex-direction:column}
+.vx-stage{position:relative;min-height:720px;display:flex;align-items:center;overflow:hidden;border-bottom:1px solid var(--vx-line)}
+.vx-stage:before{content:"";position:absolute;width:700px;height:700px;border-radius:50%;right:-180px;top:-150px;background:radial-gradient(circle,rgba(0,127,255,.2),rgba(0,82,180,.07) 43%,transparent 68%);filter:blur(12px);animation:stagePulse 9s ease-in-out infinite alternate}
+.vx-stage:after{content:"";position:absolute;width:440px;height:440px;border:1px solid rgba(73,170,255,.12);border-radius:50%;right:10%;top:12%;box-shadow:0 0 0 45px rgba(73,170,255,.025),0 0 0 90px rgba(73,170,255,.018);animation:slowOrbit 36s linear infinite}
+.vx-stage-inner{position:relative;z-index:2;max-width:1240px;width:100%;margin:auto;padding:100px 25px 78px;display:grid;grid-template-columns:1.04fr .96fr;align-items:center;gap:55px}
+.vx-kicker{display:inline-flex;align-items:center;gap:10px;border:1px solid #2a8bda55;background:#0a2b4a88;padding:9px 14px;border-radius:99px;color:#8bd8ff;font-size:11px;letter-spacing:.4px}
+.vx-kicker i{width:7px;height:7px;border-radius:50%;background:#4de0ff;box-shadow:0 0 15px #4de0ff;animation:blink 2s infinite}
+.vx-stage h1{font-size:clamp(42px,6.1vw,76px);line-height:1.35;letter-spacing:-2.7px;margin:27px 0 20px;font-weight:950;color:#f6fbff}
+.vx-stage h1 em{font-style:normal;background:linear-gradient(100deg,#eafaff 0%,#59caff 38%,#167cff 78%);background-clip:text;-webkit-background-clip:text;color:transparent;text-shadow:0 12px 60px #008cff30}
+.vx-stage-copy>p{max-width:590px;color:#9eb2ca;font-size:15px;line-height:2.3;margin:0}
+.vx-stage-actions{display:flex;flex-wrap:wrap;gap:13px;margin-top:32px}
+.vx-action-main,.vx-action-secondary{display:inline-flex;align-items:center;gap:14px;padding:15px 22px;border-radius:14px;text-decoration:none;font-size:13px;font-weight:800;cursor:pointer;transition:transform .35s,box-shadow .35s}
+.vx-action-main{color:white;border:1px solid #64caff66;background:linear-gradient(110deg,#0879ed,#0752ac);box-shadow:0 12px 40px #007bff33}
+.vx-action-secondary{color:#c5d8ed;border:1px solid #7dbbdf33;background:#0a1a2e99}
+.vx-action-main:hover,.vx-action-secondary:hover{transform:translateY(-5px);box-shadow:0 15px 45px #078bff3a}
+.vx-stage-meta{display:flex;gap:22px;flex-wrap:wrap;margin-top:46px;color:#7e96b2;font-size:10px}.vx-stage-meta b{color:#58caff;margin-left:6px;letter-spacing:1px}
+.vx-visual{min-height:490px;position:relative;display:grid;place-items:center;perspective:1000px}
+.vx-visual-core{position:relative;width:min(390px,78vw);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#3fbaff 0,#1265bd 12%,#092b59 36%,#041326 65%,transparent 70%);box-shadow:inset -30px -35px 70px #020711,0 0 100px #007bff35;animation:coreFloat 8s ease-in-out infinite}
+.vx-visual-core:before,.vx-visual-core:after{content:"";position:absolute;inset:-34px;border:1px solid #49baff55;border-radius:50%;transform:rotateX(68deg) rotateZ(-20deg);box-shadow:0 0 25px #168cff20}
+.vx-visual-core:after{inset:-65px;transform:rotateX(68deg) rotateZ(50deg);border-color:#49baff28}
+.vx-core-logo{font-size:clamp(100px,15vw,180px);font-weight:950;letter-spacing:-18px;color:#eaf8ff;text-shadow:0 0 45px #58caffaa;transform:translateX(-8px)}
+.vx-core-logo span{color:#2d9fff}
+.vx-float-panel{position:absolute;z-index:3;min-width:170px;padding:13px 15px;border:1px solid #7bcaff30;border-radius:16px;background:linear-gradient(145deg,#102a48dd,#061326dd);backdrop-filter:blur(15px);box-shadow:0 15px 45px #0008}
+.vx-float-panel strong{display:block;color:#eaf7ff;font-size:12px}.vx-float-panel small{display:block;color:#7fa5c7;font-size:9px;margin-top:4px}.vx-float-panel b{color:#55c8ff;font-size:17px;float:left}
+.vx-float-one{top:12%;right:-2%;animation:panelDrift 7s ease-in-out infinite}.vx-float-two{bottom:13%;left:-1%;animation:panelDrift 8s ease-in-out infinite reverse}
+.vx-scroll-hint{position:absolute;bottom:25px;left:50%;transform:translateX(-50%);color:#6585a7;font-size:9px;letter-spacing:3px;display:flex;align-items:center;gap:12px}.vx-scroll-hint:after{content:"";height:1px;width:45px;background:#338ed0}
+.vx-marquee{overflow:hidden;border-bottom:1px solid var(--vx-line);background:#07162a;padding:17px 0}
+.vx-marquee-track{display:flex;width:max-content;gap:42px;animation:marqueeFlow 32s linear infinite;color:#7090b1;font-size:10px;letter-spacing:2px}.vx-marquee-track span{white-space:nowrap}.vx-marquee-track b{color:#42bfff;margin-left:12px}
+main>section:not(.vx-stage){max-width:1240px;margin:0 auto;padding:105px 25px!important;border:0!important}
+main>section:not(.vx-stage)>div{max-width:none!important}
+main>section:not(.vx-stage) h2{font-size:clamp(27px,3.5vw,43px)!important;line-height:1.6!important;letter-spacing:-1px}
+main>section:not(.vx-stage) .max-w-2xl{max-width:720px!important}
+main>section:not(.vx-stage) article,main>section:not(.vx-stage) #quick-order>div>div, #services article,#showcase>div>div.grid>div{border:1px solid rgba(91,177,255,.16)!important;background:linear-gradient(145deg,rgba(13,36,62,.88),rgba(5,16,31,.94))!important;border-radius:25px!important;box-shadow:0 22px 70px rgba(0,0,0,.2);transition:transform .6s cubic-bezier(.2,.8,.2,1),border-color .4s,box-shadow .4s}
+#services article:hover,#showcase>div>div.grid>div:hover{transform:translateY(-9px);border-color:#45baff66!important;box-shadow:0 28px 75px #007bff18}
+main>section:not(.vx-stage) .rounded-2xl,main>section:not(.vx-stage) .rounded-3xl{border-radius:23px}
+main>section:not(.vx-stage) button{transition:transform .35s,filter .35s,box-shadow .35s}
+main>section:not(.vx-stage) button:hover{filter:brightness(1.12)}
+main>section:not(.vx-stage) .text-sky-400,main>section:not(.vx-stage) .text-sky-300{color:#58caff!important}
+.vx-new-footer{border-top:1px solid var(--vx-line);background:linear-gradient(180deg,#061326,#020711);padding:55px 25px 25px}
+.vx-footer-inner{max-width:1240px;margin:auto;display:flex;justify-content:space-between;align-items:flex-start;gap:35px;flex-wrap:wrap}
+.vx-footer-brand{font-size:25px;font-weight:950;letter-spacing:2px}.vx-footer-brand span{color:#39aaff}.vx-footer-inner p{max-width:440px;color:#829bb8;font-size:12px;line-height:2.2}
+.vx-footer-links{display:flex;gap:20px;flex-wrap:wrap}.vx-footer-links a{color:#9bb2cb;text-decoration:none;font-size:11px}.vx-footer-bottom{max-width:1240px;margin:35px auto 0;border-top:1px solid var(--vx-line);padding-top:18px;color:#58718d;font-size:10px}
+.vx-reveal{opacity:0;transform:translateY(45px) scale(.985);filter:blur(5px);transition:opacity 1.15s ease,transform 1.15s cubic-bezier(.16,1,.3,1),filter 1.15s ease}
+.vx-reveal.vx-in{opacity:1;transform:none;filter:none}
+.vx-reveal:nth-child(2){transition-delay:.12s}.vx-reveal:nth-child(3){transition-delay:.22s}.vx-reveal:nth-child(4){transition-delay:.3s}
+@keyframes stagePulse{to{transform:translate(-45px,35px) scale(1.12);opacity:.7}}
+@keyframes slowOrbit{to{transform:rotate(360deg)}}
+@keyframes coreFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-17px) rotate(2deg)}}
+@keyframes panelDrift{0%,100%{transform:translateY(0)}50%{transform:translateY(-13px)}}
+@keyframes blink{50%{opacity:.35;box-shadow:none}}
+@keyframes marqueeFlow{to{transform:translateX(50%)}}
+@media(max-width:850px){.vx-nav-links{display:none}.vx-menu-toggle{display:block}.vx-mobile-links.open{display:flex}.vx-stage{min-height:unset}.vx-stage-inner{grid-template-columns:1fr;gap:20px;padding-top:75px;padding-bottom:90px}.vx-stage-copy{text-align:center}.vx-stage-copy>p{margin:auto}.vx-stage-actions,.vx-stage-meta{justify-content:center}.vx-visual{min-height:370px;order:-1}.vx-visual-core{width:260px}.vx-stage h1{font-size:clamp(39px,10vw,62px)}.vx-float-one{right:0}.vx-float-two{left:0}main>section:not(.vx-stage){padding:75px 20px!important}}
+@media(max-width:520px){.vx-nav-inner{padding:10px 15px}.vx-logo-name{font-size:14px}.vx-nav-cta{padding:10px 12px;font-size:10px}.vx-stage-inner{padding:58px 18px 78px}.vx-stage h1{letter-spacing:-1.5px}.vx-stage-copy>p{font-size:13px}.vx-visual{min-height:315px}.vx-visual-core{width:220px}.vx-float-panel{min-width:135px;padding:10px}.vx-float-panel strong{font-size:10px}.vx-float-one{top:4%}.vx-float-two{bottom:4%}.vx-stage-meta{gap:10px;font-size:9px}.vx-action-main,.vx-action-secondary{padding:13px 16px;font-size:11px}.vx-footer-inner{display:block}.vx-footer-links{margin-top:22px;gap:15px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.vx-reveal{opacity:1;transform:none;filter:none}}
+</style>
+</head>
+
+<body class="cyber-grid antialiased selection:bg-sky-500/30 selection:text-sky-200">
+
+
+<header class="vx-topbar">
+  <div class="vx-nav-inner">
+    <a class="vx-logo" href="#" aria-label="Veyronix">
+      <span class="vx-logo-mark">V.</span>
+      <span class="vx-logo-name">VEYRONIX<small>DIGITAL EXPERIENCE</small></span>
+    </a>
+    <nav class="vx-nav-links" aria-label="منوی اصلی">
+      <a href="#services">خدمات</a><a href="#showcase">نمونه‌کارها</a><a href="#workflow">روند همکاری</a><a href="#faq">پرسش‌ها</a>
+    </nav>
+    <div style="display:flex;align-items:center;gap:10px">
+      <button class="vx-nav-cta" type="button" onclick="openOrderModal()">شروع پروژه ↙</button>
+      <button class="vx-menu-toggle" id="mobile-menu-btn" type="button" aria-label="باز کردن منو" aria-expanded="false">☰</button>
+    </div>
+  </div>
+  <nav class="vx-mobile-links" id="mobile-menu">
+    <a href="#services">خدمات تخصصی</a><a href="#showcase">نمونه‌کارها</a><a href="#workflow">روند همکاری</a><a href="#faq">سوالات متداول</a>
+  </nav>
+</header>
+
+<main>
+<section class="vx-stage">
+  <div class="vx-stage-inner">
+    <div class="vx-stage-copy">
+      <div class="vx-kicker"><i></i> استودیو خلاق دیجیتال ویرونیکس · DIGITAL STUDIO</div>
+      <h1>فراتر از یک<br/><em>حضور دیجیتال.</em></h1>
+      <p>ایده‌های بزرگ، تجربه‌های دیجیتال متمایز می‌سازند. از طراحی و توسعه وب‌سایت تا راهکارهای تخصصی شبکه‌های اجتماعی؛ با نگاهی دقیق، اجرایی حرفه‌ای و نتیجه‌ای ماندگار.</p>
+      <div class="vx-stage-actions">
+        <button class="vx-action-main" type="button" onclick="openOrderModal()">پروژه‌ات رو شروع کن <span>↙</span></button>
+        <a class="vx-action-secondary" href="#services">کاوش خدمات <span>↓</span></a>
+      </div>
+      <div class="vx-stage-meta"><span><b>01 /</b> طراحی اختصاصی</span><span><b>02 /</b> توسعه هوشمند</span><span><b>03 /</b> پشتیبانی مستقیم</span></div>
+    </div>
+    <div class="vx-visual" aria-label="نشان گرافیکی ویرونیکس">
+      <div class="vx-visual-core"><div class="vx-core-logo">V<span>.</span></div></div>
+      <div class="vx-float-panel vx-float-one"><strong>طراحی با جزئیات</strong><small>FORM · FUNCTION · FUTURE</small><b>✳</b></div>
+      <div class="vx-float-panel vx-float-two"><strong>توسعه فراتر از انتظار</strong><small>BUILT FOR WHAT'S NEXT</small><b>↗</b></div>
+    </div>
+  </div>
+  <div class="vx-scroll-hint">SCROLL TO EXPLORE</div>
+</section>
+<div class="vx-marquee"><div class="vx-marquee-track">
+  <span><b>✦</b> DIGITAL DESIGN</span><span><b>✦</b> WEB DEVELOPMENT</span><span><b>✦</b> CREATIVE SOLUTIONS</span><span><b>✦</b> SOCIAL MEDIA SUPPORT</span><span><b>✦</b> VEYRONIX STUDIO</span>
+  <span><b>✦</b> DIGITAL DESIGN</span><span><b>✦</b> WEB DEVELOPMENT</span><span><b>✦</b> CREATIVE SOLUTIONS</span><span><b>✦</b> SOCIAL MEDIA SUPPORT</span><span><b>✦</b> VEYRONIX STUDIO</span>
+</div></div>
+<section id="services" class="py-16 sm:py-24 border-t border-slate-800/60">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+
+        <!-- عنوان بخش -->
+        <div class="max-w-2xl mb-12 reveal-item">
+          <span class="inline-block rounded-xl bg-sky-500/10 border border-sky-400/25 px-3 py-1 text-xs font-bold text-sky-300 mb-3">
+            خدمات تخصصی ما
+          </span>
+          <h2 class="text-2xl sm:text-4xl font-black text-white leading-tight">
+            راهکار دقیق برای حساب‌های شبکه‌های اجتماعی و توسعه وب
+          </h2>
+          <p class="mt-3 text-sm sm:text-base text-slate-400 leading-8">
+            هر سفارش پس از بررسی جزئیات واقعی مشکل یا نیاز شما قیمت‌گذاری می‌شود؛ در ادامه محدوده شروع هر خدمت را مشاهده می‌کنید.
+          </p>
+        </div>
+
+        <!-- گرید ۴ خدمت اصلی -->
+        <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+
+          <!-- خدمت ۱: حل مشکل حساب تلگرام -->
+          <article class="reveal-item glass-panel glass-card-hover rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
+            <div>
+              <div class="flex flex-wrap items-start justify-between gap-3 mb-5">
+                <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-sky-500/15 border border-sky-400/25 text-sky-400">
+                  <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="m22 2-7 20-4-9-9-4Z"></path>
+                    <path d="M22 2 11 13"></path>
+                  </svg>
+                </div>
+                <span class="rounded-full bg-sky-500/10 border border-sky-400/25 px-3.5 py-1.5 text-xs font-bold text-sky-300">
+                  شروع از ۳۵۰,۰۰۰ تومان
+                </span>
+              </div>
+
+              <h3 class="text-xl font-extrabold text-white">حل مشکل حساب تلگرام</h3>
+              <p class="mt-2.5 text-sm text-slate-300 leading-7">
+                عیب‌یابی و رفع اختلالات رایج حساب‌های شخصی، کانال‌ها و سوپرگروه‌ها با روش‌های اصولی و ایمن.
+              </p>
+
+              <ul class="mt-5 space-y-2.5 text-xs sm:text-sm text-slate-300">
+                <li class="flex items-center gap-2.5">
+                  <span class="h-1.5 w-1.5 rounded-full bg-sky-400 shrink-0"></span>
+                  <span>محدودیت پیام/ریپورت (Spam Info) و راهنمای رفع مسدودی</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <span class="h-1.5 w-1.5 rounded-full bg-sky-400 shrink-0"></span>
+                  <span>مشکلات ورود، کد تایید و احراز هویت دومرحله‌ای (2FA)</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <span class="h-1.5 w-1.5 rounded-full bg-sky-400 shrink-0"></span>
+                  <span>افزایش امنیت حساب، پاکسازی نشست‌های مشکوک و بازیابی دسترسی</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <span class="h-1.5 w-1.5 rounded-full bg-sky-400 shrink-0"></span>
+                  <span>تنظیمات پیشرفته کانال، گروه و اتصال ربات‌های مدیریتی</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="mt-7 pt-5 border-t border-slate-800/80 flex items-center justify-between gap-3">
+              <span class="text-xs text-slate-400">تحویل سریع پس از عیب‌یابی</span>
+              <button
+                type="button"
+                onclick="openOrderModal('حل مشکل حساب تلگرام')"
+                class="inline-flex items-center gap-2 rounded-xl bg-sky-500/15 hover:bg-sky-500 text-sky-300 hover:text-white border border-sky-400/30 px-4 py-2.5 text-xs sm:text-sm font-bold transition-all cursor-pointer"
+              >
+                <span>ثبت سفارش این خدمت</span>
+                <span>←</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- خدمت ۲: حل مشکل حساب اینستاگرام -->
+          <article class="reveal-item glass-panel glass-card-hover rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
+            <div>
+              <div class="flex flex-wrap items-start justify-between gap-3 mb-5">
+                <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-500/15 border border-blue-400/25 text-blue-400">
+                  <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                    <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
+                  </svg>
+                </div>
+                <span class="rounded-full bg-blue-500/10 border border-blue-400/25 px-3.5 py-1.5 text-xs font-bold text-blue-300">
+                  شروع از ۴۰۰,۰۰۰ تومان
+                </span>
+              </div>
+
+              <h3 class="text-xl font-extrabold text-white">حل مشکل حساب اینستاگرام</h3>
+              <p class="mt-2.5 text-sm text-slate-300 leading-7">
+                بررسی تخصصی چالش‌های ورود، محدودیت‌های فعالیت و ایمن‌سازی پیج‌های کاری و شخصی اینستاگرام.
+              </p>
+
+              <ul class="mt-5 space-y-2.5 text-xs sm:text-sm text-slate-300">
+                <li class="flex items-center gap-2.5">
+                  <span class="h-1.5 w-1.5 rounded-full bg-blue-400 shrink-0"></span>
+                  <span>بررسی و رفع محدودیت اکشن (Action Block) و هشدارهای حساب</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <span class="h-1.5 w-1.5 rounded-full bg-blue-400 shrink-0"></span>
+                  <span>رفع مشکلات ورود، دریافت کد تایید ایمیل/پیامک و چالش‌ها</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <span class="h-1.5 w-1.5 rounded-full bg-blue-400 shrink-0"></span>
+                  <span>تقویت امنیت پیج، بررسی نفوذ و پاکسازی دسترسی‌های ناخواسته</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <span class="h-1.5 w-1.5 rounded-full bg-blue-400 shrink-0"></span>
+                  <span>بهینه‌سازی پروفایل، وضعیت سلامت حساب و رفع ایرادات کاربردی</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="mt-7 pt-5 border-t border-slate-800/80 flex items-center justify-between gap-3">
+              <span class="text-xs text-slate-400">حفظ کامل محرمانگی اطلاعات</span>
+              <button
+                type="button"
+                onclick="openOrderModal('حل مشکل حساب اینستاگرام')"
+                class="inline-flex items-center gap-2 rounded-xl bg-blue-500/15 hover:bg-blue-500 text-blue-300 hover:text-white border border-blue-400/30 px-4 py-2.5 text-xs sm:text-sm font-bold transition-all cursor-pointer"
+              >
+                <span>ثبت سفارش این خدمت</span>
+                <span>←</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- خدمت ۳: طراحی و توسعه سایت اختصاصی -->
+          <article class="reveal-item glass-panel glass-card-hover rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
+            <div>
+              <div class="flex flex-wrap items-start justify-between gap-3 mb-5">
+                <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-500/15 border border-emerald-400/25 text-emerald-400">
+                  <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect width="18" height="18" x="3" y="3" rx="2"></rect>
+                    <path d="M3 9h18"></path>
+                    <path d="M9 21V9"></path>
+                  </svg>
+                </div>
+                <span class="rounded-full bg-emerald-500/10 border border-emerald-400/25 px-3.5 py-1.5 text-xs font-bold text-emerald-300">
+                  شروع از ۳,۵۰۰,۰۰۰ تومان
+                </span>
+              </div>
+
+              <h3 class="text-xl font-extrabold text-white">طراحی و توسعه سایت اختصاصی</h3>
+              <p class="mt-2.5 text-sm text-slate-300 leading-7">
+                ساخت وب‌سایت‌های مدرن، سریع و کاملاً واکنش‌گرا متناسب با هویت برند یا نیاز کسب‌وکار شما.
+              </p>
+
+              <ul class="mt-5 space-y-2.5 text-xs sm:text-sm text-slate-300">
+                <li class="flex items-center gap-2.5">
+                  <span class="h-1.5 w-1.5 rounded-full bg-emerald-400 shrink-0"></span>
+                  <span>طراحی لندینگ‌پیج حرفه‌ای و صفحه معرفی خدمات و برند</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <span class="h-1.5 w-1.5 rounded-full bg-emerald-400 shrink-0"></span>
+                  <span>سایت فروشگاهی یا خدماتی با رابط کاربری روان و مدرن</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <span class="h-1.5 w-1.5 rounded-full bg-emerald-400 shrink-0"></span>
+                  <span>طراحی پنل، داشبورد و ابزارهای کاربردی تحت وب</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <span class="h-1.5 w-1.5 rounded-full bg-emerald-400 shrink-0"></span>
+                  <span>سازگار با موبایل، تبلت و دسکتاپ با سرعت بارگذاری بالا</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="mt-7 pt-5 border-t border-slate-800/80 flex items-center justify-between gap-3">
+              <span class="text-xs text-slate-400">طراحی سفارشی و پشتیبانی تحویل</span>
+              <button
+                type="button"
+                onclick="openOrderModal('طراحی و توسعه سایت اختصاصی')"
+                class="inline-flex items-center gap-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500 text-emerald-300 hover:text-white border border-emerald-400/30 px-4 py-2.5 text-xs sm:text-sm font-bold transition-all cursor-pointer"
+              >
+                <span>ثبت سفارش این خدمت</span>
+                <span>←</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- خدمت ۴: برنامه‌نویسی و کدنویسی سفارشی -->
+          <article class="reveal-item glass-panel glass-card-hover rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
+            <div>
+              <div class="flex flex-wrap items-start justify-between gap-3 mb-5">
+                <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-cyan-500/15 border border-cyan-400/25 text-cyan-400">
+                  <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="16 18 22 12 16 6"></polyline>
+                    <polyline points="8 6 2 12 8 18"></polyline>
+                  </svg>
+                </div>
+                <span class="rounded-full bg-cyan-500/10 border border-cyan-400/25 px-3.5 py-1.5 text-xs font-bold text-cyan-300">
+                  شروع از ۱,۲۰۰,۰۰۰ تومان
+                </span>
+              </div>
+
+              <h3 class="text-xl font-extrabold text-white">برنامه‌نویسی و کدنویسی سفارشی</h3>
+              <p class="mt-2.5 text-sm text-slate-300 leading-7">
+                پیاده‌سازی ابزارها و اسکریپت‌های اختصاصی، رفع ایرادات کد و افزودن قابلیت‌های جدید به پروژه‌های شما.
+              </p>
+
+              <ul class="mt-5 space-y-2.5 text-xs sm:text-sm text-slate-300">
+                <li class="flex items-center gap-2.5">
+                  <span class="h-1.5 w-1.5 rounded-full bg-cyan-400 shrink-0"></span>
+                  <span>اسکریپت‌نویسی و خودکارسازی کارهای تکراری و زمان‌بر</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <span class="h-1.5 w-1.5 rounded-full bg-cyan-400 shrink-0"></span>
+                  <span>عیب‌یابی (Debugging)، بهینه‌سازی و رفع باگ پروژه‌ها</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <span class="h-1.5 w-1.5 rounded-full bg-cyan-400 shrink-0"></span>
+                  <span>توسعه فیچرهای اختصاصی، فرم‌های هوشمند و ماژول‌های تعاملی</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <span class="h-1.5 w-1.5 rounded-full bg-cyan-400 shrink-0"></span>
+                  <span>تحویل کد منظم، خوانا و همراه با توضیح نحوه استفاده</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="mt-7 pt-5 border-t border-slate-800/80 flex items-center justify-between gap-3">
+              <span class="text-xs text-slate-400">بررسی دقیق نیازمندی فنی</span>
+              <button
+                type="button"
+                onclick="openOrderModal('برنامه‌نویسی و کدنویسی سفارشی')"
+                class="inline-flex items-center gap-2 rounded-xl bg-cyan-500/15 hover:bg-cyan-500 text-cyan-300 hover:text-white border border-cyan-400/30 px-4 py-2.5 text-xs sm:text-sm font-bold transition-all cursor-pointer"
+              >
+                <span>ثبت سفارش این خدمت</span>
+                <span>←</span>
+              </button>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section><section id="showcase" class="py-16 sm:py-24 border-t border-slate-800/60">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+
+        <div class="max-w-2xl mb-12 reveal-item">
+          <span class="inline-block rounded-xl bg-emerald-500/10 border border-emerald-400/25 px-3 py-1 text-xs font-bold text-emerald-300 mb-3">
+            نمونه پکیج‌ها و پروژه‌ها
+          </span>
+          <h2 class="text-2xl sm:text-4xl font-black text-white leading-tight">
+            نمونه‌ای از سناریوها و خروجی‌های اجرایی
+          </h2>
+          <p class="mt-3 text-sm sm:text-base text-slate-400 leading-8">
+            تصویری شفاف از نحوه پیاده‌سازی پروژه‌های تحت وب و حل چالش‌های حساب‌های کاربری در عمل.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
+
+          <!-- نمونه ۱ -->
+          <div class="reveal-item glass-panel glass-card-hover rounded-3xl p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="rounded-lg bg-emerald-500/15 border border-emerald-400/25 px-2.5 py-1 text-[11px] font-bold text-emerald-300">
+                  توسعه وب
+                </span>
+                <span class="text-xs text-slate-400">واکنش‌گرا • سریع</span>
+              </div>
+              <h3 class="text-lg font-extrabold text-white">طراحی سایت خدماتی مدرن</h3>
+              <p class="mt-2.5 text-xs sm:text-sm text-slate-300 leading-7">
+                پیاده‌سازی لندینگ‌پیج و سایت معرفی خدمات با بخش دسته‌بندی سرویس‌ها، پرسش‌های متداول و فرم ثبت سفارش سریع برای نمایش حرفه‌ای کسب‌وکار.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between">
+              <div class="flex flex-wrap gap-1.5">
+                <span class="rounded-md bg-slate-800/90 px-2 py-0.5 text-[11px] text-slate-300">UI/UX مدرن</span>
+                <span class="rounded-md bg-slate-800/90 px-2 py-0.5 text-[11px] text-slate-300">موبایل‌محور</span>
+              </div>
+              <button
+                type="button"
+                onclick="openOrderModal('طراحی و توسعه سایت اختصاصی')"
+                class="text-xs font-bold text-sky-400 hover:text-sky-300 cursor-pointer"
+              >
+                سفارش مشابه ←
+              </button>
+            </div>
+          </div>
+
+          <!-- نمونه ۲ -->
+          <div class="reveal-item glass-panel glass-card-hover rounded-3xl p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="rounded-lg bg-sky-500/15 border border-sky-400/25 px-2.5 py-1 text-[11px] font-bold text-sky-300">
+                  تلگرام و اینستاگرام
+                </span>
+                <span class="text-xs text-slate-400">عیب‌یابی • امنیت</span>
+              </div>
+              <h3 class="text-lg font-extrabold text-white">عیب‌یابی و رفع محدودیت حساب</h3>
+              <p class="mt-2.5 text-xs sm:text-sm text-slate-300 leading-7">
+                تحلیل علت محدودیت ارسال پیام یا فعالیت در حساب، بررسی وضعیت امنیت و نشست‌ها و ارائه گام‌های اصلاحی جهت بازگشت پایدار حساب به حالت عادی.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between">
+              <div class="flex flex-wrap gap-1.5">
+                <span class="rounded-md bg-slate-800/90 px-2 py-0.5 text-[11px] text-slate-300">امنیت حساب</span>
+                <span class="rounded-md bg-slate-800/90 px-2 py-0.5 text-[11px] text-slate-300">رفع اختلال</span>
+              </div>
+              <button
+                type="button"
+                onclick="openOrderModal('حل مشکل حساب تلگرام')"
+                class="text-xs font-bold text-sky-400 hover:text-sky-300 cursor-pointer"
+              >
+                سفارش مشابه ←
+              </button>
+            </div>
+          </div>
+
+          <!-- نمونه ۳ -->
+          <div class="reveal-item glass-panel glass-card-hover rounded-3xl p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="rounded-lg bg-blue-500/15 border border-blue-400/25 px-2.5 py-1 text-[11px] font-bold text-blue-300">
+                  برنامه‌نویسی
+                </span>
+                <span class="text-xs text-slate-400">ابزار • منطق سفارشی</span>
+              </div>
+              <h3 class="text-lg font-extrabold text-white">پیاده‌سازی ابزار و فرم تعاملی تحت وب</h3>
+              <p class="mt-2.5 text-xs sm:text-sm text-slate-300 leading-7">
+                ساخت ماشین‌حساب و فرم برآورد آنلاین، اعتبارسنجی ورودی‌ها و اسکریپت‌های کاربردی برای ساده‌سازی تعامل کاربران و خودکارسازی کارهای روزمره.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between">
+              <div class="flex flex-wrap gap-1.5">
+                <span class="rounded-md bg-slate-800/90 px-2 py-0.5 text-[11px] text-slate-300">کد سفارشی</span>
+                <span class="rounded-md bg-slate-800/90 px-2 py-0.5 text-[11px] text-slate-300">تعاملی</span>
+              </div>
+              <button
+                type="button"
+                onclick="openOrderModal('برنامه‌نویسی و کدنویسی سفارشی')"
+                class="text-xs font-bold text-sky-400 hover:text-sky-300 cursor-pointer"
+              >
+                سفارش مشابه ←
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section><section id="workflow" class="py-16 sm:py-24 border-t border-slate-800/60">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+
+        <div class="max-w-2xl mb-12 reveal-item">
+          <span class="inline-block rounded-xl bg-sky-500/10 border border-sky-400/25 px-3 py-1 text-xs font-bold text-sky-300 mb-3">
+            چطور کارها پیش می‌ره؟
+          </span>
+          <h2 class="text-2xl sm:text-4xl font-black text-white leading-tight">
+            مسیر شفاف از ثبت درخواست تا تحویل نهایی
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+
+          <!-- مرحله ۱ -->
+          <div class="reveal-item glass-panel rounded-3xl p-6 relative">
+            <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-sky-500/15 border border-sky-400/30 text-sm font-black text-sky-400 mb-4">
+              ۰۱
+            </span>
+            <h3 class="text-base font-extrabold text-white">بررسی اولیه و مشاوره</h3>
+            <p class="mt-2 text-xs sm:text-sm text-slate-400 leading-7">
+              شرح مشکل حساب یا نیاز پروژه شما بررسی می‌شود تا راهکار دقیق و امکان‌سنجی فنی مشخص گردد.
+            </p>
+          </div>
+
+          <!-- مرحله ۲ -->
+          <div class="reveal-item glass-panel rounded-3xl p-6 relative">
+            <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-blue-500/15 border border-blue-400/30 text-sm font-black text-blue-400 mb-4">
+              ۰۲
+            </span>
+            <h3 class="text-base font-extrabold text-white">اعلام شفاف هزینه و زمان</h3>
+            <p class="mt-2 text-xs sm:text-sm text-slate-400 leading-7">
+              پیش از شروع اجرا، هزینه دقیق به تومان و بازه زمانی تقریبی تحویل به‌صورت شفاف به شما اعلام می‌شود.
+            </p>
+          </div>
+
+          <!-- مرحله ۳ -->
+          <div class="reveal-item glass-panel rounded-3xl p-6 relative">
+            <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-500/15 border border-emerald-400/30 text-sm font-black text-emerald-400 mb-4">
+              ۰۳
+            </span>
+            <h3 class="text-base font-extrabold text-white">اجرا و پیاده‌سازی دقیق</h3>
+            <p class="mt-2 text-xs sm:text-sm text-slate-400 leading-7">
+              عملیات رفع مشکل حساب با رعایت اصول امنیتی یا کدنویسی و طراحی سایت با دقت بالا انجام می‌گیرد.
+            </p>
+          </div>
+
+          <!-- مرحله ۴ -->
+          <div class="reveal-item glass-panel rounded-3xl p-6 relative">
+            <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-cyan-500/15 border border-cyan-400/30 text-sm font-black text-cyan-400 mb-4">
+              ۰۴
+            </span>
+            <h3 class="text-base font-extrabold text-white">تحویل و پشتیبانی</h3>
+            <p class="mt-2 text-xs sm:text-sm text-slate-400 leading-7">
+              خروجی نهایی تست و تحویل داده می‌شود و راهنمایی‌ها و پشتیبانی لازم پس از تحویل در کنار شماست.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section><section id="quick-order" class="py-16 sm:py-24 border-t border-slate-800/60">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+
+        <div class="max-w-2xl mb-10 reveal-item">
+          <span class="inline-block rounded-xl bg-blue-500/10 border border-blue-400/25 px-3 py-1 text-xs font-bold text-blue-300 mb-3">
+            ثبت سفارش و برآورد سریع
+          </span>
+          <h2 class="text-2xl sm:text-4xl font-black text-white leading-tight">
+            مشکل یا ایده‌تان را بنویسید تا پیش‌فاکتور اولیه آماده شود
+          </h2>
+          <p class="mt-3 text-sm sm:text-base text-slate-400 leading-8">
+            نوع خدمت و سطح فوریت را انتخاب کنید تا خلاصه سفارش و بازه برآوردی به‌صورت لحظه‌ای در کنار فرم نمایش داده شود.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 items-start">
+
+          <!-- فرم تعاملی ثبت سفارش -->
+          <form id="inline-order-form" class="lg:col-span-7 glass-panel rounded-3xl p-6 sm:p-8 space-y-5 reveal-item">
+
+            <!-- انتخاب نوع خدمت -->
+            <div>
+              <label for="inline-service" class="block text-xs sm:text-sm font-bold text-slate-200 mb-2">
+                نوع خدمت مورد نیاز
+              </label>
+              <select
+                id="inline-service"
+                class="w-full rounded-2xl border border-slate-700/90 bg-obsidian/90 px-4 py-3 text-sm text-white focus:border-sky-400 focus:outline-none transition-colors"
+              >
+                <option value="حل مشکل حساب تلگرام">حل مشکل حساب تلگرام (شروع از ۳۵۰,۰۰۰ تومان)</option>
+                <option value="حل مشکل حساب اینستاگرام">حل مشکل حساب اینستاگرام (شروع از ۴۰۰,۰۰۰ تومان)</option>
+                <option value="طراحی و توسعه سایت اختصاصی">طراحی و توسعه سایت اختصاصی (شروع از ۳,۵۰۰,۰۰۰ تومان)</option>
+                <option value="برنامه‌نویسی و کدنویسی سفارشی">برنامه‌نویسی و کدنویسی سفارشی (شروع از ۱,۲۰۰,۰۰۰ تومان)</option>
+              </select>
+            </div>
+
+            <!-- سطح فوریت -->
+            <div>
+              <span class="block text-xs sm:text-sm font-bold text-slate-200 mb-2">
+                سطح فوریت انجام کار
+              </span>
+              <div class="grid grid-cols-2 gap-3">
+                <button
+                  type="button"
+                  data-urgency="عادی"
+                  class="inline-urgency-btn rounded-2xl border border-sky-400 bg-sky-500/15 px-4 py-3 text-xs sm:text-sm font-bold text-white transition-all cursor-pointer text-center"
+                >
+                  عادی (اولویت استاندارد)
+                </button>
+                <button
+                  type="button"
+                  data-urgency="فوری"
+                  class="inline-urgency-btn rounded-2xl border border-slate-700/80 bg-obsidian/70 px-4 py-3 text-xs sm:text-sm font-bold text-slate-300 hover:border-amber-400/50 transition-all cursor-pointer text-center"
+                >
+                  فوری (رسیدگی در اولویت بالا)
+                </button>
+              </div>
+            </div>
+
+            <!-- نام و راه ارتباطی -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="inline-name" class="block text-xs sm:text-sm font-bold text-slate-200 mb-2">
+                  نام و نام خانوادگی
+                </label>
+                <input
+                  id="inline-name"
+                  type="text"
+                  required
+                  placeholder="مثلاً: آریا محمدی"
+                  class="w-full rounded-2xl border border-slate-700/90 bg-obsidian/90 px-4 py-3 text-sm text-white placeholder-slate-500 focus:border-sky-400 focus:outline-none transition-colors"
+                />
+              </div>
+
+              <div>
+                <label for="inline-contact" class="block text-xs sm:text-sm font-bold text-slate-200 mb-2">
+                  آیدی تلگرام یا شماره تماس
+                </label>
+                <input
+                  id="inline-contact"
+                  type="text"
+                  required
+                  placeholder="مثلاً: @username یا ۰۹۱۲..."
+                  class="w-full rounded-2xl border border-slate-700/90 bg-obsidian/90 px-4 py-3 text-sm text-white placeholder-slate-500 focus:border-sky-400 focus:outline-none transition-colors"
+                />
+              </div>
+            </div>
+
+            <!-- شرح مشکل یا پروژه -->
+            <div>
+              <label for="inline-desc" class="block text-xs sm:text-sm font-bold text-slate-200 mb-2">
+                شرح مشکل حساب یا ویژگی‌های سایت/کد مورد نظر
+              </label>
+              <textarea
+                id="inline-desc"
+                rows="4"
+                required
+                placeholder="توضیح دهید چه مشکلی پیش آمده یا چه نوع سایت/ابزاری نیاز دارید..."
+                class="w-full rounded-2xl border border-slate-700/90 bg-obsidian/90 px-4 py-3 text-sm text-white placeholder-slate-500 focus:border-sky-400 focus:outline-none transition-colors resize-none"
+              ></textarea>
+            </div>
+
+            <!-- پیام تایید درون‌صفحه‌ای -->
+            <div id="inline-feedback" class="hidden rounded-2xl border border-emerald-400/35 bg-emerald-500/10 p-4 text-xs sm:text-sm text-emerald-200 leading-7"></div>
+
+            <!-- دکمه ثبت سفارش -->
+            <button
+              type="submit"
+              class="w-full rounded-2xl bg-gradient-to-l from-sky-500 to-blue-500 px-6 py-3.5 text-sm sm:text-base font-bold text-white shadow-lg shadow-sky-500/25 hover:brightness-110 active:scale-[0.99] transition-all cursor-pointer"
+            >
+              ثبت درخواست و نمایش خلاصه سفارش
+            </button>
+          </form>
+
+          <!-- کارت خلاصه لحظه‌ای سفارش و کپی متن -->
+          <div class="lg:col-span-5 glass-panel rounded-3xl p-6 sm:p-7 space-y-5 reveal-item">
+            <div class="flex items-center justify-between border-b border-slate-800/80 pb-4">
+              <h3 class="text-base sm:text-lg font-extrabold text-white">خلاصه لحظه‌ای سفارش</h3>
+              <span id="summary-urgency-badge" class="rounded-full bg-sky-500/15 border border-sky-400/30 px-3 py-1 text-xs font-bold text-sky-300">
+                فوریت: عادی
+              </span>
+            </div>
+
+            <div class="space-y-3 text-xs sm:text-sm">
+              <div class="flex items-center justify-between rounded-2xl bg-obsidian/70 px-4 py-3 border border-slate-800/70">
+                <span class="text-slate-400">خدمت انتخاب‌شده:</span>
+                <span id="summary-service" class="font-bold text-white">حل مشکل حساب تلگرام</span>
+              </div>
+
+              <div class="flex items-center justify-between rounded-2xl bg-obsidian/70 px-4 py-3 border border-slate-800/70">
+                <span class="text-slate-400">بازه شروع برآوردی:</span>
+                <span id="summary-price" class="font-bold text-sky-400">از ۳۵۰,۰۰۰ تومان</span>
+              </div>
+
+              <div class="flex items-center justify-between rounded-2xl bg-obsidian/70 px-4 py-3 border border-slate-800/70">
+                <span class="text-slate-400">تخمین زمان بررسی اولیه:</span>
+                <span id="summary-eta" class="font-bold text-emerald-400">کمتر از چند ساعت</span>
+              </div>
+            </div>
+
+            <!-- پیش‌نمایش متنی قابل کپی -->
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-bold text-slate-300">متن آماده برای ارسال/ذخیره:</span>
+                <button
+                  type="button"
+                  onclick="copyOrderSummary()"
+                  class="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-obsidian/90 hover:border-sky-400/50 px-3 py-1.5 text-xs font-bold text-sky-300 transition-colors cursor-pointer"
+                >
+                  <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                    <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                  </svg>
+                  <span id="copy-summary-label">کپی خلاصه</span>
+                </button>
+              </div>
+
+              <pre id="summary-raw-text" class="w-full overflow-x-auto rounded-2xl border border-slate-800 bg-obsidian/95 p-3.5 text-xs text-slate-300 leading-7 whitespace-pre-wrap"></pre>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section><section id="faq" class="py-16 sm:py-24 border-t border-slate-800/60">
+      <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+
+        <div class="text-center max-w-2xl mx-auto mb-12 reveal-item">
+          <span class="inline-block rounded-xl bg-blue-500/10 border border-blue-400/25 px-3 py-1 text-xs font-bold text-blue-300 mb-3">
+            سوالات متداول
+          </span>
+          <h2 class="text-2xl sm:text-4xl font-black text-white">
+            پاسخ به پرتکرارترین پرسش‌ها
+          </h2>
+        </div>
+
+        <div id="faq-list" class="space-y-3.5 reveal-item">
+
+          <!-- سوال ۱ -->
+          <div class="faq-item glass-panel rounded-2xl overflow-hidden">
+            <button
+              type="button"
+              aria-expanded="false"
+              class="faq-trigger flex w-full items-center justify-between gap-4 px-5 py-4 sm:px-6 sm:py-5 text-right text-sm sm:text-base font-bold text-white hover:text-sky-300 transition-colors cursor-pointer"
+            >
+              <span>آیا برای حل مشکل تلگرام یا اینستاگرام همیشه نیاز به رمز عبور اصلی هست؟</span>
+              <svg class="faq-chevron h-5 w-5 shrink-0 text-sky-400 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div class="faq-content hidden px-5 pb-5 sm:px-6 text-xs sm:text-sm text-slate-300 leading-8 border-t border-slate-800/70 pt-3.5">
+              خیر. در بسیاری از موارد بررسی مشکل از طریق اسکرین‌شات، پیام خطا یا راهنمایی گام‌به‌گام انجام می‌شود و در مراحل غیرضروری نیازی به رمز عبور اصلی نیست. حتی در مواردی که تنظیم یا بررسی مستقیم لازم باشد، پیش از هر اقدام روی امنیت و محرمانگی حساب هماهنگی کامل صورت می‌گیرد.
+            </div>
+          </div>
+
+          <!-- سوال ۲ -->
+          <div class="faq-item glass-panel rounded-2xl overflow-hidden">
+            <button
+              type="button"
+              aria-expanded="false"
+              class="faq-trigger flex w-full items-center justify-between gap-4 px-5 py-4 sm:px-6 sm:py-5 text-right text-sm sm:text-base font-bold text-white hover:text-sky-300 transition-colors cursor-pointer"
+            >
+              <span>امنیت و محرمانگی اطلاعات من چگونه حفظ می‌شود؟</span>
+              <svg class="faq-chevron h-5 w-5 shrink-0 text-sky-400 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div class="faq-content hidden px-5 pb-5 sm:px-6 text-xs sm:text-sm text-slate-300 leading-8 border-t border-slate-800/70 pt-3.5">
+              تمامی اطلاعات حساب‌ها، پیام‌ها، فایل‌ها و جزئیات پروژه شما کاملاً محرمانه باقی می‌ماند و تحت هیچ شرایطی در اختیار شخص یا منبع دیگری قرار نمی‌گیرد.
+            </div>
+          </div>
+
+          <!-- سوال ۳ -->
+          <div class="faq-item glass-panel rounded-2xl overflow-hidden">
+            <button
+              type="button"
+              aria-expanded="false"
+              class="faq-trigger flex w-full items-center justify-between gap-4 px-5 py-4 sm:px-6 sm:py-5 text-right text-sm sm:text-base font-bold text-white hover:text-sky-300 transition-colors cursor-pointer"
+            >
+              <span>انجام هر سفارش چقدر زمان می‌برد؟</span>
+              <svg class="faq-chevron h-5 w-5 shrink-0 text-sky-400 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div class="faq-content hidden px-5 pb-5 sm:px-6 text-xs sm:text-sm text-slate-300 leading-8 border-t border-slate-800/70 pt-3.5">
+              زمان انجام کار به نوع خدمت بستگی دارد؛ بررسی و اقدام اولیه برای مشکلات حساب‌ها معمولاً در کوتاه‌ترین زمان ممکن انجام می‌شود، در حالی که طراحی سایت اختصاصی یا کدنویسی ماژول‌های بزرگ‌تر بسته به امکانات درخواستی زمان‌بندی مشخصی دارد که قبل از شروع اعلام می‌گردد.
+            </div>
+          </div>
+
+          <!-- سوال ۴ -->
+          <div class="faq-item glass-panel rounded-2xl overflow-hidden">
+            <button
+              type="button"
+              aria-expanded="false"
+              class="faq-trigger flex w-full items-center justify-between gap-4 px-5 py-4 sm:px-6 sm:py-5 text-right text-sm sm:text-base font-bold text-white hover:text-sky-300 transition-colors cursor-pointer"
+            >
+              <span>نحوه پرداخت و پشتیبانی بعد از تحویل چگونه است؟</span>
+              <svg class="faq-chevron h-5 w-5 shrink-0 text-sky-400 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div class="faq-content hidden px-5 pb-5 sm:px-6 text-xs sm:text-sm text-slate-300 leading-8 border-t border-slate-800/70 pt-3.5">
+              پس از تایید شرح کار و هزینه توافقی (به تومان)، مراحل پرداخت هماهنگ می‌شود و پس از تحویل نهایی نیز امکان رفع ایرادات احتمالی و پاسخ‌گویی پشتیبانی طبق توافق انجام کار فراهم است.
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section></main>
+
+<footer class="vx-new-footer">
+  <div class="vx-footer-inner">
+    <div><div class="vx-footer-brand">VEYRO<span>NIX</span></div><p>ویرونیکس؛ جایی برای تبدیل ایده‌های دیجیتال به تجربه‌هایی دقیق، زیبا و کاربردی. طراحی، توسعه و راهکارهای دیجیتال با نگاهی متفاوت.</p><div style="margin-top:22px;padding:14px 17px;border-right:2px solid #35aaff;background:linear-gradient(90deg,rgba(8,42,76,.12),rgba(17,91,150,.22));border-radius:12px 4px 4px 12px;max-width:330px"><div style="font-size:9px;letter-spacing:2px;color:#67bfff;font-weight:800">FOUNDER & CREATOR</div><div style="font-size:16px;font-weight:900;color:#f1f8ff;margin-top:7px">ارسلان بنی ابراهیمی</div><div style="font-size:10px;color:#7899ba;margin-top:4px">طراح و توسعه‌دهنده ویرونیکس</div></div></div>
+    <div class="vx-footer-links"><a href="#services">خدمات</a><a href="#showcase">نمونه‌کارها</a><a href="#workflow">روند کار</a><a href="#faq">سوالات متداول</a><a href="#" onclick="openOrderModal();return false">ثبت سفارش</a></div>
+  </div>
+  <div class="vx-footer-bottom">© ۱۴۰۵ VEYRONIX · تمامی حقوق محفوظ است.</div>
+</footer>
+
+  <!-- ==================== مودال ثبت سفارش سریع ==================== -->
+  <div
+    id="order-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm"
+  >
+    <div id="order-modal-panel" class="relative w-full max-w-xl rounded-3xl border border-slate-700/90 bg-midnight p-6 sm:p-7 shadow-2xl max-h-[92vh] overflow-y-auto">
+
+      <!-- هدر مودال -->
+      <div class="flex items-center justify-between border-b border-slate-800 pb-4 mb-5">
+        <div>
+          <h3 id="modal-title" class="text-lg sm:text-xl font-extrabold text-white">ثبت سفارش و درخواست مشاوره</h3>
+          <p class="mt-1 text-xs text-slate-400">جزئیات را وارد کنید تا سریع‌تر بررسی شود.</p>
+        </div>
+        <button
+          type="button"
+          id="close-modal-btn"
+          aria-label="بستن پنجره"
+          class="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-700 bg-obsidian/80 text-slate-300 hover:border-rose-400/50 hover:text-rose-300 transition-colors cursor-pointer"
+        >
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <!-- فرم داخل مودال -->
+      <form id="modal-order-form" class="space-y-4">
+        <div>
+          <label for="modal-service" class="block text-xs font-bold text-slate-200 mb-1.5">انتخاب خدمت</label>
+          <select
+            id="modal-service"
+            class="w-full rounded-2xl border border-slate-700 bg-obsidian px-4 py-3 text-sm text-white focus:border-sky-400 focus:outline-none"
+          >
+            <option value="حل مشکل حساب تلگرام">حل مشکل حساب تلگرام (شروع از ۳۵۰,۰۰۰ تومان)</option>
+            <option value="حل مشکل حساب اینستاگرام">حل مشکل حساب اینستاگرام (شروع از ۴۰۰,۰۰۰ تومان)</option>
+            <option value="طراحی و توسعه سایت اختصاصی">طراحی و توسعه سایت اختصاصی (شروع از ۳,۵۰۰,۰۰۰ تومان)</option>
+            <option value="برنامه‌نویسی و کدنویسی سفارشی">برنامه‌نویسی و کدنویسی سفارشی (شروع از ۱,۲۰۰,۰۰۰ تومان)</option>
+          </select>
+        </div>
+
+        <div>
+          <span class="block text-xs font-bold text-slate-200 mb-1.5">فوریت</span>
+          <div class="grid grid-cols-2 gap-3">
+            <button
+              type="button"
+              data-modal-urgency="عادی"
+              class="modal-urgency-btn rounded-xl border border-sky-400 bg-sky-500/15 py-2.5 text-xs font-bold text-white cursor-pointer"
+            >
+              عادی
+            </button>
+            <button
+              type="button"
+              data-modal-urgency="فوری"
+              class="modal-urgency-btn rounded-xl border border-slate-700 bg-obsidian py-2.5 text-xs font-bold text-slate-300 cursor-pointer"
+            >
+              فوری
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label for="modal-name" class="block text-xs font-bold text-slate-200 mb-1.5">نام شما</label>
+            <input
+              id="modal-name"
+              type="text"
+              required
+              placeholder="نام و نام خانوادگی"
+              class="w-full rounded-2xl border border-slate-700 bg-obsidian px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:border-sky-400 focus:outline-none"
+            />
+          </div>
+          <div>
+            <label for="modal-contact" class="block text-xs font-bold text-slate-200 mb-1.5">راه ارتباطی (تلگرام / تلفن)</label>
+            <input
+              id="modal-contact"
+              type="text"
+              required
+              placeholder="@id یا شماره تماس"
+              class="w-full rounded-2xl border border-slate-700 bg-obsidian px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:border-sky-400 focus:outline-none"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label for="modal-desc" class="block text-xs font-bold text-slate-200 mb-1.5">توضیحات</label>
+          <textarea
+            id="modal-desc"
+            rows="3"
+            required
+            placeholder="مشکل حساب یا توضیح کوتاه درباره سایت/کد مورد نیاز..."
+            class="w-full rounded-2xl border border-slate-700 bg-obsidian px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:border-sky-400 focus:outline-none resize-none"
+          ></textarea>
+        </div>
+
+        <div id="modal-feedback" class="hidden rounded-2xl border border-emerald-400/35 bg-emerald-500/10 p-3.5 text-xs text-emerald-200 leading-7"></div>
+
+        <div class="flex items-center gap-3 pt-2">
+          <button
+            type="submit"
+            class="flex-1 rounded-2xl bg-gradient-to-l from-sky-500 to-blue-500 py-3 text-sm font-bold text-white shadow-lg shadow-sky-500/20 hover:brightness-110 transition-all cursor-pointer"
+          >
+            ارسال و ثبت درخواست
+          </button>
+          <button
+            type="button"
+            onclick="closeOrderModal()"
+            class="rounded-2xl border border-slate-700 bg-obsidian px-4 py-3 text-xs font-bold text-slate-300 hover:text-white transition-colors cursor-pointer"
+          >
+            بستن
+          </button>
+        </div>
+      </form>
+
+    </div>
+  </div>
+
+  <!-- Supabase client (publishable key is intended for browser use; protect data with RLS) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <!-- ==================== اسکریپت تعاملی سایت ==================== -->
+  <script>
+    const SUPABASE_URL = 'https://obxynrnuhenglkwycbpf.supabase.co';
+    const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_xlZbnWnAkbRNOufjY8_BFw_H6vl1-EH';
+    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
+    // هر دو فرم از این تابع برای ذخیره درخواست در جدول public.requests استفاده می‌کنند.
+    async function saveRequest({ service, priority, name, contact, description }) {
+      const { error } = await supabaseClient.from('requests').insert({
+        service,
+        priority,
+        name,
+        contact,
+        description
+      });
+      if (error) throw error;
+    }
+    // داده‌های مرجع خدمات برای نمایش برآورد و خلاصه لحظه‌ای
+    const SERVICE_META = {
+      'حل مشکل حساب تلگرام': {
+        startingPrice: 'از ۳۵۰,۰۰۰ تومان',
+        normalEta: 'بررسی در کمتر از چند ساعت',
+        urgentEta: 'اولویت فوری (رسیدگی سریع)',
+      },
+      'حل مشکل حساب اینستاگرام': {
+        startingPrice: 'از ۴۰۰,۰۰۰ تومان',
+        normalEta: 'بررسی در کمتر از چند ساعت',
+        urgentEta: 'اولویت فوری (رسیدگی سریع)',
+      },
+      'طراحی و توسعه سایت اختصاصی': {
+        startingPrice: 'از ۳,۵۰۰,۰۰۰ تومان',
+        normalEta: 'مشاوره و برآورد دقیق ظرف ۲۴ ساعت',
+        urgentEta: 'هماهنگی سریع زمان‌بندی پروژه',
+      },
+      'برنامه‌نویسی و کدنویسی سفارشی': {
+        startingPrice: 'از ۱,۲۰۰,۰۰۰ تومان',
+        normalEta: 'بررسی نیازمندی فنی ظرف ۱۲ تا ۲۴ ساعت',
+        urgentEta: 'رسیدگی در اولویت بالا',
+      },
+    };
+
+    // خواندن قیمت‌ها و تخفیف‌ها از جدول service_prices؛ در صورت خطا قیمت‌های پیش‌فرض حفظ می‌شوند.
+    const SERVICE_PRICE_CONFIG = {
+      'telegram': { service: 'حل مشکل حساب تلگرام', defaultPrice: '۳۵۰,۰۰۰' },
+      'instagram': { service: 'حل مشکل حساب اینستاگرام', defaultPrice: '۴۰۰,۰۰۰' },
+      'website': { service: 'طراحی و توسعه سایت اختصاصی', defaultPrice: '۳,۵۰۰,۰۰۰' },
+      'programming': { service: 'برنامه‌نویسی و کدنویسی سفارشی', defaultPrice: '۱,۲۰۰,۰۰۰' }
+    };
+    const servicePriceData = {};
+    const tomanFormatter = new Intl.NumberFormat('fa-IR');
+
+    function getServicePriceLabel(serviceName) {
+      const item = Object.values(servicePriceData).find(x => x.service_name === serviceName);
+      if (!item) return SERVICE_META[serviceName]?.startingPrice || 'پس از بررسی اعلام می‌شود';
+      const base = Number(item.price) || 0;
+      const discount = item.discount_active ? Number(item.discount_percent) || 0 : 0;
+      const finalPrice = Math.round(base * (1 - discount / 100));
+      return `از ${tomanFormatter.format(finalPrice)} تومان${discount > 0 ? ` (با ${tomanFormatter.format(discount)}٪ تخفیف)` : ''}`;
+    }
+
+    function renderServicePrices() {
+      Object.values(SERVICE_PRICE_CONFIG).forEach(config => {
+        const item = servicePriceData[config.service];
+        if (!item) return;
+        const label = getServicePriceLabel(config.service);
+        if (SERVICE_META[config.service]) SERVICE_META[config.service].startingPrice = label;
+
+        // قیمت روی کارت‌های خدمات
+        document.querySelectorAll('#services article').forEach(article => {
+          const heading = article.querySelector('h3');
+          const priceBadge = article.querySelector('span.rounded-full');
+          if (heading && priceBadge && heading.textContent.trim() === config.service) {
+            priceBadge.textContent = item.is_active ? label.replace(/^از /, 'شروع از ') : 'فعلاً غیرفعال';
+          }
+        });
+
+        // گزینه‌های هر دو فرم سفارش
+        ['inline-service', 'modal-service'].forEach(id => {
+          const select = document.getElementById(id);
+          const option = select && Array.from(select.options).find(o => o.value === config.service);
+          if (option) option.textContent = `${config.service} (${item.is_active ? label : 'فعلاً غیرفعال'})`;
+        });
+      });
+      refreshOrderSummary();
+    }
+
+    async function loadServicePrices() {
+      try {
+        const { data, error } = await supabaseClient
+          .from('service_prices')
+          .select('service_key, service_name, price, discount_percent, discount_active, is_active, offer_text');
+        if (error) throw error;
+        (data || []).forEach(item => {
+          const config = SERVICE_PRICE_CONFIG[item.service_key];
+          if (config) servicePriceData[config.service] = item;
+        });
+        renderServicePrices();
+      } catch (error) {
+        console.warn('Could not load service prices; using built-in defaults.', error);
+      }
+    }
+    loadServicePrices();
+
+    let inlineUrgency = 'عادی';
+    let modalUrgency = 'عادی';
+
+    // منوی موبایل در موتور انیمیشن نسخه جدید مدیریت می‌شود.
+
+    // به‌روزرسانی کارت خلاصه سفارش بر اساس انتخاب‌های کاربر
+    function refreshOrderSummary() {
+      const serviceSelect = document.getElementById('inline-service');
+      const nameInput = document.getElementById('inline-name');
+      const contactInput = document.getElementById('inline-contact');
+      const descInput = document.getElementById('inline-desc');
+
+      const selectedService = serviceSelect ? serviceSelect.value : 'حل مشکل حساب تلگرام';
+      const meta = SERVICE_META[selectedService] || SERVICE_META['حل مشکل حساب تلگرام'];
+
+      const summaryServiceEl = document.getElementById('summary-service');
+      const summaryPriceEl = document.getElementById('summary-price');
+      const summaryEtaEl = document.getElementById('summary-eta');
+      const summaryUrgencyBadge = document.getElementById('summary-urgency-badge');
+      const summaryRawText = document.getElementById('summary-raw-text');
+
+      if (summaryServiceEl) summaryServiceEl.textContent = selectedService;
+      if (summaryPriceEl) summaryPriceEl.textContent = meta.startingPrice;
+      if (summaryEtaEl) {
+        summaryEtaEl.textContent = inlineUrgency === 'فوری' ? meta.urgentEta : meta.normalEta;
+      }
+      if (summaryUrgencyBadge) {
+        summaryUrgencyBadge.textContent = `فوریت: ${inlineUrgency}`;
+        if (inlineUrgency === 'فوری') {
+          summaryUrgencyBadge.className = 'rounded-full bg-amber-500/15 border border-amber-400/35 px-3 py-1 text-xs font-bold text-amber-300';
+        } else {
+          summaryUrgencyBadge.className = 'rounded-full bg-sky-500/15 border border-sky-400/30 px-3 py-1 text-xs font-bold text-sky-300';
+        }
+      }
+
+      const nameVal = nameInput && nameInput.value.trim() ? nameInput.value.trim() : 'ثبت‌نشده';
+      const contactVal = contactInput && contactInput.value.trim() ? contactInput.value.trim() : 'ثبت‌نشده';
+      const descVal = descInput && descInput.value.trim() ? descInput.value.trim() : 'توضیحات هنوز وارد نشده است.';
+
+      if (summaryRawText) {
+        summaryRawText.textContent =
+`درخواست سفارش جدید — Veyronix (veyronix.ir):
+• خدمت: ${selectedService}
+• شروع برآورد: ${meta.startingPrice}
+• فوریت: ${inlineUrgency}
+• نام: ${nameVal}
+• راه ارتباطی: ${contactVal}
+• شرح: ${descVal}`;
+      }
+    }
+
+    // رویدادهای تغییر در فرم درون‌صفحه‌ای
+    ['inline-service', 'inline-name', 'inline-contact', 'inline-desc'].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.addEventListener('input', refreshOrderSummary);
+        el.addEventListener('change', refreshOrderSummary);
+      }
+    });
+
+    // دکمه‌های فوریت در فرم اصلی
+    document.querySelectorAll('.inline-urgency-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        inlineUrgency = btn.getAttribute('data-urgency') || 'عادی';
+        document.querySelectorAll('.inline-urgency-btn').forEach((b) => {
+          const active = b.getAttribute('data-urgency') === inlineUrgency;
+          b.className = active
+            ? 'inline-urgency-btn rounded-2xl border border-sky-400 bg-sky-500/15 px-4 py-3 text-xs sm:text-sm font-bold text-white transition-all cursor-pointer text-center'
+            : 'inline-urgency-btn rounded-2xl border border-slate-700/80 bg-obsidian/70 px-4 py-3 text-xs sm:text-sm font-bold text-slate-300 hover:border-amber-400/50 transition-all cursor-pointer text-center';
+        });
+        refreshOrderSummary();
+      });
+    });
+
+    // ارسال فرم اصلی و ذخیره واقعی در Supabase
+    const inlineOrderForm = document.getElementById('inline-order-form');
+    if (inlineOrderForm) {
+      inlineOrderForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const feedback = document.getElementById('inline-feedback');
+        const submitButton = inlineOrderForm.querySelector('button[type="submit"]');
+        const serviceVal = document.getElementById('inline-service').value;
+        const nameVal = document.getElementById('inline-name').value.trim();
+        const contactVal = document.getElementById('inline-contact').value.trim();
+        const descriptionVal = document.getElementById('inline-desc').value.trim();
+        if (feedback) {
+          feedback.classList.remove('hidden');
+          feedback.textContent = 'در حال ارسال درخواست...';
+        }
+        if (submitButton) submitButton.disabled = true;
+        try {
+          await saveRequest({ service: serviceVal, priority: inlineUrgency, name: nameVal, contact: contactVal, description: descriptionVal });
+          if (feedback) feedback.textContent = `درخواست شما با موفقیت در Veyronix ثبت شد، ${nameVal}.`;
+          inlineOrderForm.reset();
+          inlineUrgency = 'عادی';
+          document.querySelectorAll('.inline-urgency-btn').forEach((b) => {
+            const active = b.getAttribute('data-urgency') === 'عادی';
+            b.className = active
+              ? 'inline-urgency-btn rounded-2xl border border-sky-400 bg-sky-500/15 px-4 py-3 text-xs sm:text-sm font-bold text-white transition-all cursor-pointer text-center'
+              : 'inline-urgency-btn rounded-2xl border border-slate-700/80 bg-obsidian/70 px-4 py-3 text-xs sm:text-sm font-bold text-slate-300 hover:border-amber-400/50 transition-all cursor-pointer text-center';
+          });
+          refreshOrderSummary();
+        } catch (error) {
+          console.error('Supabase insert error:', error);
+          if (feedback) feedback.textContent = 'ثبت درخواست انجام نشد. تنظیمات دسترسی جدول (RLS) و اتصال اینترنت را بررسی کنید.';
+        } finally {
+          if (submitButton) submitButton.disabled = false;
+        }
+      });
+    }
+
+    // کپی کردن خلاصه سفارش با سازگاری کامل در محیط‌های محدود
+    function copyOrderSummary() {
+      const rawEl = document.getElementById('summary-raw-text');
+      const labelEl = document.getElementById('copy-summary-label');
+      if (!rawEl) return;
+
+      const textToCopy = rawEl.textContent || '';
+      try {
+        const tempTextarea = document.createElement('textarea');
+        tempTextarea.value = textToCopy;
+        tempTextarea.setAttribute('readonly', '');
+        tempTextarea.style.position = 'fixed';
+        tempTextarea.style.opacity = '0';
+        document.body.appendChild(tempTextarea);
+        tempTextarea.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempTextarea);
+
+        if (labelEl) {
+          const prevText = labelEl.textContent;
+          labelEl.textContent = 'کپی شد ✓';
+          setTimeout(() => {
+            labelEl.textContent = prevText;
+          }, 2000);
+        }
+      } catch (err) {
+        if (labelEl) labelEl.textContent = 'امکان کپی فراهم نشد';
+      }
+    }
+
+    // کنترل مودال سفارش سریع
+    const orderModal = document.getElementById('order-modal');
+    const closeModalBtn = document.getElementById('close-modal-btn');
+
+    function openOrderModal(preselectedService) {
+      if (!orderModal) return;
+      const modalService = document.getElementById('modal-service');
+      const modalFeedback = document.getElementById('modal-feedback');
+      if (modalFeedback) modalFeedback.classList.add('hidden');
+
+      if (preselectedService && modalService) {
+        modalService.value = preselectedService;
+      }
+
+      orderModal.classList.remove('hidden');
+      orderModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeOrderModal() {
+      if (!orderModal) return;
+      orderModal.classList.add('hidden');
+      orderModal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    if (closeModalBtn) {
+      closeModalBtn.addEventListener('click', closeOrderModal);
+    }
+
+    if (orderModal) {
+      orderModal.addEventListener('click', (e) => {
+        if (e.target === orderModal) {
+          closeOrderModal();
+        }
+      });
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && orderModal && !orderModal.classList.contains('hidden')) {
+        closeOrderModal();
+      }
+    });
+
+    // دکمه‌های فوریت داخل مودال
+    document.querySelectorAll('.modal-urgency-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        modalUrgency = btn.getAttribute('data-modal-urgency') || 'عادی';
+        document.querySelectorAll('.modal-urgency-btn').forEach((b) => {
+          const active = b.getAttribute('data-modal-urgency') === modalUrgency;
+          b.className = active
+            ? 'modal-urgency-btn rounded-xl border border-sky-400 bg-sky-500/15 py-2.5 text-xs font-bold text-white cursor-pointer'
+            : 'modal-urgency-btn rounded-xl border border-slate-700 bg-obsidian py-2.5 text-xs font-bold text-slate-300 cursor-pointer';
+        });
+      });
+    });
+
+    // ارسال فرم مودال و ذخیره واقعی در Supabase
+    const modalOrderForm = document.getElementById('modal-order-form');
+    if (modalOrderForm) {
+      modalOrderForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const serviceVal = document.getElementById('modal-service').value;
+        const nameVal = document.getElementById('modal-name').value.trim();
+        const contactVal = document.getElementById('modal-contact').value.trim();
+        const descriptionVal = document.getElementById('modal-desc').value.trim();
+        const feedback = document.getElementById('modal-feedback');
+        const submitButton = modalOrderForm.querySelector('button[type="submit"]');
+        if (feedback) {
+          feedback.classList.remove('hidden');
+          feedback.textContent = 'در حال ارسال درخواست...';
+        }
+        if (submitButton) submitButton.disabled = true;
+        try {
+          await saveRequest({ service: serviceVal, priority: modalUrgency, name: nameVal, contact: contactVal, description: descriptionVal });
+          // همگام‌سازی مقادیر با بخش خلاصه سفارش
+          const inlineService = document.getElementById('inline-service');
+          const inlineName = document.getElementById('inline-name');
+          const inlineContact = document.getElementById('inline-contact');
+          const inlineDesc = document.getElementById('inline-desc');
+          if (inlineService) inlineService.value = serviceVal;
+          if (inlineName) inlineName.value = nameVal;
+          if (inlineContact) inlineContact.value = contactVal;
+          if (inlineDesc) inlineDesc.value = descriptionVal;
+          inlineUrgency = modalUrgency;
+          refreshOrderSummary();
+          if (feedback) feedback.textContent = `درخواست ${nameVal} با موفقیت در Veyronix ثبت شد.`;
+          modalOrderForm.reset();
+          modalUrgency = 'عادی';
+        } catch (error) {
+          console.error('Supabase insert error:', error);
+          if (feedback) feedback.textContent = 'ثبت درخواست انجام نشد. تنظیمات دسترسی جدول (RLS) و اتصال اینترنت را بررسی کنید.';
+        } finally {
+          if (submitButton) submitButton.disabled = false;
+        }
+      });
+    }
+
+    // آکاردئون سوالات متداول (FAQ)
+    document.querySelectorAll('.faq-trigger').forEach((trigger) => {
+      trigger.addEventListener('click', () => {
+        const item = trigger.closest('.faq-item');
+        if (!item) return;
+        const content = item.querySelector('.faq-content');
+        const chevron = item.querySelector('.faq-chevron');
+        const isExpanded = trigger.getAttribute('aria-expanded') === 'true';
+
+        trigger.setAttribute('aria-expanded', String(!isExpanded));
+        if (content) content.classList.toggle('hidden', isExpanded);
+        if (chevron) chevron.classList.toggle('rotate-180', !isExpanded);
+      });
+    });
+
+    // انیمیشن نرم ظاهر شدن بخش‌ها هنگام اسکرول با IntersectionObserver
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+
+    document.querySelectorAll('.reveal-item').forEach((el) => {
+      revealObserver.observe(el);
+    });
+
+    // مقداردهی اولیه خلاصه سفارش در لحظه بارگذاری صفحه
+    refreshOrderSummary();
+  </script>
+
+<!-- Veyronix Online Support Widget -->
+<div class="nx-support-wrap" dir="rtl">
+  <section class="nx-support-panel" id="nx-support-panel" aria-label="پشتیبانی آنلاین" aria-hidden="true">
+    <div class="nx-support-head">
+      <div class="nx-support-avatar" aria-hidden="true">
+        <svg viewBox="0 0 48 48" fill="none">
+          <path d="M9 25v-3a15 15 0 0 1 30 0v3" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/>
+          <rect x="6" y="22" width="8" height="14" rx="4" fill="#10243D" stroke="#fff" stroke-width="2"/>
+          <rect x="34" y="22" width="8" height="14" rx="4" fill="#10243D" stroke="#fff" stroke-width="2"/>
+          <path d="M36 35c-2 5-6 7-12 7" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="23" cy="16" r="7" fill="#ffe0bd"/>
+          <path d="M15.5 16c.3-6 3.6-9 8-9 4.4 0 7.3 3 7.8 8-2.1-.2-4.5-1.4-6.1-3.2-1.9 2.3-5.2 3.7-9.7 4.2Z" fill="#26334f"/>
+          <path d="M13 39c1.2-6.2 4.7-9 10-9s8.8 2.8 10 9" fill="#e2e8f0"/>
+        </svg>
+      </div>
+      <div>
+        <div style="font-weight:800;color:#fff;font-size:14px">پشتیبانی آنلاین Veyronix</div>
+        <div style="font-size:11px;color:#6ee7b7;margin-top:3px">● آماده پاسخ‌گویی به شما</div>
+      </div>
+      <button class="nx-support-close" id="nx-support-close" type="button" aria-label="بستن">×</button>
+    </div>
+    <div class="nx-support-body">
+      <div class="nx-support-msg">سلام! 👋 پیام خودت رو بنویس تا در سیستم پشتیبانی Veyronix ثبت بشه.</div>
+      <div id="nx-support-thread" aria-live="polite" style="display:grid;gap:8px;max-height:230px;overflow:auto;margin-top:12px"></div>
+      <form id="nx-support-form" style="margin-top:14px;display:grid;gap:10px">
+        <input id="nx-support-name" type="text" maxlength="80" placeholder="نام شما (اختیاری)"
+          style="width:100%;box-sizing:border-box;border:1px solid #334155;background:#080f20;color:#fff;border-radius:12px;padding:11px 12px;font:inherit;font-size:12px">
+        <textarea id="nx-support-message" required maxlength="2000" rows="4" placeholder="پیام خود را بنویسید..."
+          style="width:100%;box-sizing:border-box;resize:vertical;border:1px solid #334155;background:#080f20;color:#fff;border-radius:12px;padding:11px 12px;font:inherit;font-size:12px;line-height:1.8"></textarea>
+        <div id="nx-support-feedback" role="status" aria-live="polite" style="font-size:11px;color:#94a3b8;line-height:1.8"></div>
+        <button id="nx-support-send" class="nx-support-action primary" type="submit" style="border:0;cursor:pointer;font-family:inherit">ارسال پیام <span>←</span></button>
+      </form>
+      <a class="nx-support-action secondary" href="#faq">مشاهده سوالات متداول</a>
+      <div style="text-align:center;color:#64748b;font-size:10px;margin-top:12px">VEYRONIX · SUPPORT</div>
+    </div>
+  </section>
+  <button class="nx-support-launch" id="nx-support-launch" type="button" aria-label="باز کردن پشتیبانی آنلاین" aria-expanded="false">
+    <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+      <path d="M8 10.5A5.5 5.5 0 0 1 13.5 5h21A5.5 5.5 0 0 1 40 10.5v17a5.5 5.5 0 0 1-5.5 5.5H21l-9 7v-7.5a5.5 5.5 0 0 1-4-5.3v-17Z" fill="white"/>
+      <circle cx="17" cy="19" r="2.3" fill="#2563eb"/><circle cx="24" cy="19" r="2.3" fill="#2563eb"/><circle cx="31" cy="19" r="2.3" fill="#2563eb"/>
+    </svg>
+    <span class="nx-support-dot"></span>
+  </button>
+</div>
+<script>
+(() => {
+  const panel = document.getElementById('nx-support-panel');
+  const launch = document.getElementById('nx-support-launch');
+  const close = document.getElementById('nx-support-close');
+  if (!panel || !launch || !close) return;
+  const setOpen = (open) => {
+    panel.classList.toggle('open', open);
+    panel.setAttribute('aria-hidden', String(!open));
+    launch.setAttribute('aria-expanded', String(open));
+  };
+  launch.addEventListener('click', () => setOpen(!panel.classList.contains('open')));
+  close.addEventListener('click', () => setOpen(false));
+  panel.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') setOpen(false); });
+})();
+</script>
+
+
+<script>
+// ارسال پیام مشتری و ثبت آن برای نمایش در پنل پشتیبانی
+(() => {
+  const form = document.getElementById('nx-support-form');
+  if (!form) return;
+  const nameInput = document.getElementById('nx-support-name');
+  const messageInput = document.getElementById('nx-support-message');
+  const feedback = document.getElementById('nx-support-feedback');
+  const sendButton = document.getElementById('nx-support-send');
+
+  let conversationId = localStorage.getItem('nx_support_conversation_id');
+  if (!conversationId) {
+    conversationId = (window.crypto && crypto.randomUUID)
+      ? crypto.randomUUID()
+      : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => {
+          const r = Math.random() * 16 | 0;
+          return (c === 'x' ? r : (r & 3 | 8)).toString(16);
+        });
+    localStorage.setItem('nx_support_conversation_id', conversationId);
+  }
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const message = messageInput.value.trim();
+    const customerName = nameInput.value.trim();
+    if (!message) {
+      feedback.textContent = 'لطفاً متن پیام را وارد کنید.';
+      return;
+    }
+    sendButton.disabled = true;
+    sendButton.style.opacity = '.65';
+    feedback.textContent = 'در حال ثبت پیام...';
+    try {
+      const { error } = await supabaseClient.from('support_messages').insert({
+        conversation_id: conversationId,
+        sender: 'customer',
+        customer_name: customerName || null,
+        message
+      });
+      if (error) throw error;
+      messageInput.value = '';
+      feedback.textContent = 'پیام شما با موفقیت برای پشتیبانی ارسال شد.';
+    } catch (error) {
+      console.error('Support message insert failed:', error);
+      feedback.textContent = 'پیام ثبت نشد. لطفاً دوباره تلاش کنید.';
+    } finally {
+      sendButton.disabled = false;
+      sendButton.style.opacity = '1';
+    }
+  });
+})();
+</script>
+
+
+<script id="veyronix-motion-engine">
+(function(){
+ const menuBtn=document.getElementById('mobile-menu-btn');
+ const menu=document.getElementById('mobile-menu');
+ if(menuBtn&&menu){
+   menuBtn.addEventListener('click',function(){
+     const opened=menu.classList.toggle('open');
+     menuBtn.setAttribute('aria-expanded',String(opened));
+     menuBtn.textContent=opened?'×':'☰';
+   });
+   menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{menu.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');menuBtn.textContent='☰';}));
+ }
+ const revealTargets=document.querySelectorAll('main>section:not(.vx-stage), main>section:not(.vx-stage) .max-w-2xl, main>section:not(.vx-stage) article, main>section:not(.vx-stage) .grid>div');
+ revealTargets.forEach(el=>el.classList.add('vx-reveal'));
+ if('IntersectionObserver' in window){
+   const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
+     if(entry.isIntersecting){entry.target.classList.add('vx-in');observer.unobserve(entry.target);}
+   }),{threshold:.12,rootMargin:'0px 0px -45px 0px'});
+   revealTargets.forEach(el=>observer.observe(el));
+ }else revealTargets.forEach(el=>el.classList.add('vx-in'));
+})();
+</script>
+
+</body>
+</html>
